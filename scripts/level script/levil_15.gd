@@ -375,3 +375,6 @@ func _on_bs_4_right_body_entered(body: Node2D) -> void:
 	BS_4_open_check = true
 
 3745ff
+
+x = 950.0
+y = 256.0
