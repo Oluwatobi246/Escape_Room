@@ -10,7 +10,7 @@ var touch_count = 0
 var can_count: bool = false
 
 func _ready() -> void:
-	print(touch_count  )
+	print(touch_count)
 	if player:
 		# higher/faster jump
 		player.JUMP_VELOCITY = -2000

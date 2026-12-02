@@ -373,3 +373,5 @@ func _on_bs_4_right_body_entered(body: Node2D) -> void:
 	$"TRIGGERS/BS 1 right".set_deferred("monitoring", true)
 	
 	BS_4_open_check = true
+
+3745ff
