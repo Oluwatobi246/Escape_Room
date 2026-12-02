@@ -8,7 +8,14 @@ func _ready() -> void:
 		player.JUMP_VELOCITY = -370
 		player.fall_gravity_multiplier = 2.0
 
-
+	$"TRIGGERS/saw 4 trig".set_deferred("monitoring", false)
+	
+	for trap in $"TRAPS/trap floor/Node".get_children():
+		trap.hide()
+		trap.set_deferred("monitoring", false)
+	
+	$"TRAPS/trap floor".hide()
+	
 func _on_saw_1_trig_body_entered(body: Node2D) -> void:
 	if not(body.name == "player" or body.is_in_group("player")):
 		return
@@ -43,3 +50,28 @@ func _on_saw_2_trig_end_body_entered(body: Node2D) -> void:
 
 	$TRAPS/saw2.hide()
 	$TRAPS/saw2.set_deferred("monitoring", false)
+
+
+func _on_saw_3_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/saw 3 trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property($TRAPS/saw3, "global_position:y", $"MARKERS/saw 3 SP".global_position.y, 0.2)
+	
+
+func _on_saw_4_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/saw 4 trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property($TRAPS/saw4, "global_position:y", $"MARKERS/saw 4 SP".global_position.y, 0.2)
+	
+	
+	
+	
+	
