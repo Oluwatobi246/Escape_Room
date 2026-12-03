@@ -18,6 +18,15 @@ func _ready() -> void:
 	$"TRAPS/trap floor/Area2D".set_deferred("monitoring", false)
 	
 	$TRAPS/trap.hide()
+	$TRAPS/trap.set_deferred("monitoring", false)
+	$"TRIGGERS/trap trig".set_deferred("monitoring", false)
+	
+	$TRAPS/trap2.hide()
+	
+	$TRAPS/trap4.hide()
+	$TRAPS/trap5.hide()
+	$TRAPS/trap6.hide()
+	$TRAPS/trap7.hide()
 	
 	
 func _on_saw_1_trig_body_entered(body: Node2D) -> void:
@@ -97,7 +106,10 @@ func _on_trap_floor_trig_body_entered(body: Node2D) -> void:
 	
 	$"TRAPS/trap floor/Area2D".set_deferred("monitoring", true)
 	$"TRAPS/trap floor/Node/trap2".set_deferred("monitoring", false)
-
+	
+	$"TRIGGERS/trap trig".set_deferred("monitoring", true)
+	
+	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if not(body.name == "player" or body.is_in_group("player")):
 		return
@@ -113,4 +125,80 @@ func _on_trap_trig_body_entered(body: Node2D) -> void:
 		return
 	
 	$"TRIGGERS/trap trig/CollisionShape2D".set_deferred("disabled", true)
-	$TRAPS/trap.hide()
+	$TRAPS/trap.show()
+	$TRAPS/trap.set_deferred("monitoring", true)
+
+
+func _on_trap_2_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+		
+	$"TRIGGERS/trap 2 trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	$TRAPS/trap2.show()
+
+
+func _on_saw_5_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/saw 5 trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property($TRAPS/saw5, "global_position:y", $"MARKERS/saw 5 SP".global_position.y, 0.2)
+
+	await tween.finished
+	$TRAPS/saw5.queue_free()
+	
+	$"FLOOR/floor 3".hide()
+	$"FLOOR/floor 3".get_node("CollisionShape2D").set_deferred("disabled", true)
+
+
+func _on_saw_6_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/saw 6 trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property($TRAPS/saw6, "global_position:y", $"MARKERS/saw 6 SP".global_position.y, 0.2)
+
+
+func _on_saw_6_trig_remove_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/saw 6 trig remove/CollisionShape2D".set_deferred("disabled", true)
+	$"TRIGGERS/saw 6 trig".set_deferred("monitoring", false)
+
+
+func _on_trap_4_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/trap 4 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap4.show()
+
+func _on_saw_7_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/saw 7 trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property($TRAPS/saw7, "global_position:x", $"MARKERS/saw 7 SP".global_position.x, 0.2)
+
+
+func _on_floor_5_move_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/floor 5 move/CollisionShape2D".set_deferred("disabled", true)
+	
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property($"FLOOR/floor 5", "global_position:y", $"MARKERS/floor 5 SP".global_position.y, 0.2)
+	
+	await tween.finished
+	$TRAPS/trap5.show()
+	$TRAPS/trap6.show()
+	$TRAPS/trap7.show()
