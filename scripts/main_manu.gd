@@ -4,6 +4,10 @@ extends CanvasLayer
 @onready var instruction: PanelContainer = $instruction
 @onready var level_panel: PanelContainer = $"level panel"
 
+func lock_level(level: TextureButton, Number: int) -> void:
+	if not level.disabled:
+		GameManager.load_level(Number)
+		
 func _on_start_button_pressed() -> void:
 	level_panel.show()
 
@@ -72,3 +76,6 @@ func _on_level_14_pressed() -> void:
 func _on_level_15_pressed() -> void:
 	if not $"level panel/levels/level 15".disabled:
 		GameManager.load_level(15)
+
+func _on_level_16_pressed() -> void:
+	lock_level($"level panel/levels/level 16", 16)

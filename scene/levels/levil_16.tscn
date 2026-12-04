@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://glrah25e5h8b" path="res://scene/saw.tscn" id="2_p7hww"]
 [ext_resource type="PackedScene" uid="uid://lm416vwudepn" path="res://scene/trap.tscn" id="4_n0bs2"]
 [ext_resource type="PackedScene" uid="uid://d23ux3gt3doyu" path="res://scene/door.tscn" id="5_ccfyd"]
+[ext_resource type="PackedScene" uid="uid://c1bjokt75p354" path="res://scene/canvas_layer.tscn" id="6_dwwpl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_153h7"]
 size = Vector2(40, 49)
@@ -34,7 +35,7 @@ size = Vector2(96, 130)
 size = Vector2(5, 99)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dpgol"]
-size = Vector2(3, 173)
+size = Vector2(6, 173)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2e784"]
 size = Vector2(6, 169)
@@ -63,6 +64,9 @@ size = Vector2(23, 141)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3wkd1"]
 size = Vector2(6, 163)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fb1to"]
+size = Vector2(7, 177)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmsc"]
 size = Vector2(0, 648)
 
@@ -75,7 +79,7 @@ offset_bottom = 648.0
 color = Color(0.5410321, 0.658558, 1, 1)
 
 [node name="player" parent="." unique_id=1144730333 instance=ExtResource("1_bifnd")]
-position = Vector2(1010, 270)
+position = Vector2(15.000002, 272)
 scale = Vector2(0.6, 0.6)
 collision_layer = 2
 collision_mask = 13
@@ -390,7 +394,7 @@ collision_layer = 8
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/saw 3 trig" unique_id=1928631860]
-position = Vector2(8.5, -76.5)
+position = Vector2(7, -76.5)
 shape = SubResource("RectangleShape2D_dpgol")
 
 [node name="saw 4 trig" type="Area2D" parent="TRIGGERS" unique_id=606104053]
@@ -497,7 +501,7 @@ collision_mask = 2
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/trap 8 trig" unique_id=1775094673]
-position = Vector2(345.5, 496.5)
+position = Vector2(362.5, 496.5)
 shape = SubResource("RectangleShape2D_hthss")
 
 [node name="trap 10 trig" type="Area2D" parent="TRIGGERS" unique_id=505898174]
@@ -508,6 +512,16 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/trap 10 trig" unique_id=1508964704]
 position = Vector2(7, -71.5)
 shape = SubResource("RectangleShape2D_3wkd1")
+
+[node name="saw 9 trig" type="Area2D" parent="TRIGGERS" unique_id=1585966088]
+position = Vector2(244, 530)
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/saw 9 trig" unique_id=2044260513]
+position = Vector2(6.5, -51.5)
+shape = SubResource("RectangleShape2D_fb1to")
 
 [node name="MARKERS" type="Node" parent="." unique_id=522685285]
 
@@ -566,10 +580,23 @@ position = Vector2(0, 324)
 shape = SubResource("RectangleShape2D_dcmsc")
 
 [node name="door" parent="." unique_id=1223076365 instance=ExtResource("5_ccfyd")]
-visible = false
 position = Vector2(29, 537)
 collision_layer = 8
 collision_mask = 2
+
+[node name="CanvasLayer" parent="." unique_id=1030218085 instance=ExtResource("6_dwwpl")]
+
+[node name="left" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="0" unique_id=1388673800]
+position = Vector2(-119.99999, 520)
+scale = Vector2(0.70261437, 0.47549)
+
+[node name="right" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="1" unique_id=1738402819]
+position = Vector2(552.00006, 520)
+scale = Vector2(-0.725, 0.46157205)
+
+[node name="up" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="2" unique_id=584869261]
+position = Vector2(1173, 483.00003)
+scale = Vector2(0.4244477, 0.6)
 
 [connection signal="body_entered" from="TRAPS/trap floor/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/saw 1 trig" to="." method="_on_saw_1_trig_body_entered"]
@@ -589,3 +616,6 @@ collision_mask = 2
 [connection signal="body_entered" from="TRIGGERS/saw 8 trig" to="." method="_on_saw_8_trig_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/trap 8 trig" to="." method="_on_trap_8_trig_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/trap 10 trig" to="." method="_on_trap_10_trig_body_entered"]
+[connection signal="body_entered" from="TRIGGERS/saw 9 trig" to="." method="_on_saw_9_trig_body_entered"]
+
+[editable path="CanvasLayer"]

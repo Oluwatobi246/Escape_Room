@@ -244,6 +244,7 @@ func _on_trap_8_trig_body_entered(body: Node2D) -> void:
 	$TRAPS/trap11.set_deferred("monitoring", false)
 	$TRAPS/trap9.hide()
 	$TRAPS/trap9.set_deferred("monitoring", false)
+	$"TRIGGERS/saw 9 trig".set_deferred("monitoring", true)
 
 func _on_trap_10_trig_body_entered(body: Node2D) -> void:
 	if not(body.name == "player" or body.is_in_group("player")):
@@ -253,3 +254,15 @@ func _on_trap_10_trig_body_entered(body: Node2D) -> void:
 	$TRAPS/trap10.show()
 	$TRAPS/trap11.show()
 	
+
+func _on_saw_9_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/saw 9 trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property($TRAPS/saw9, "global_position:x", $"MARKERS/saw 9 SP".global_position.x, 0.2)
+	
+	await tween.finished
+	$TRAPS/ColorRect2.hide()

@@ -45,18 +45,27 @@
 [ext_resource type="BitMap" uid="uid://de0lnvw5t6epw" path="res://bitmap/level bitmap/level 5 bitmask.png" id="28_5srwc"]
 [ext_resource type="Texture2D" uid="uid://cg571skncuubv" path="res://level buttons/level 6.png" id="29_38vr2"]
 [ext_resource type="Texture2D" uid="uid://dcr7xu54l28rp" path="res://hover levels/level 6 hover.png" id="30_gpovu"]
+[ext_resource type="Texture2D" uid="uid://8tjadmymk73v" path="res://Lock level/level 1 locked.png" id="30_vieyg"]
 [ext_resource type="BitMap" uid="uid://daybnkbsxtkav" path="res://bitmap/level bitmap/level 6_bitmap.png" id="31_bgpf7"]
 [ext_resource type="Texture2D" uid="uid://bqkfnw550xemp" path="res://level buttons/level 7.png" id="32_pll5a"]
+[ext_resource type="Texture2D" uid="uid://dee4ow5lykdux" path="res://Lock level/level 2 locked.png" id="34_sycr6"]
+[ext_resource type="Texture2D" uid="uid://bdgp0dtwwl2t6" path="res://Lock level/level 3 locked.png" id="38_35x14"]
+[ext_resource type="Texture2D" uid="uid://e2g6yrig6igk" path="res://Lock level/level 4 locked.png" id="42_w360k"]
+[ext_resource type="Texture2D" uid="uid://d3mabbx628l8x" path="res://Lock level/level 5 locked.png" id="46_gm5qy"]
+[ext_resource type="Texture2D" uid="uid://51v68cyxejol" path="res://Lock level/level 6 locked.png" id="46_py1au"]
 [ext_resource type="Texture2D" uid="uid://swrg38momtrb" path="res://level buttons/level 8.png" id="47_8gvhq"]
 [ext_resource type="Texture2D" uid="uid://q2ier2fgmr3e" path="res://hover levels/level 8 hover.png" id="48_fxnfx"]
 [ext_resource type="BitMap" uid="uid://5up42c5qio14" path="res://bitmap/level bitmap/level 8 bitmap.png" id="49_kq1hp"]
 [ext_resource type="Texture2D" uid="uid://dxbsj27d310qs" path="res://level buttons/level 9.png" id="50_b67hu"]
 [ext_resource type="Texture2D" uid="uid://d1jhv4b0my75r" path="res://hover levels/level 9 hover.jpg" id="51_2yxu1"]
 [ext_resource type="BitMap" uid="uid://cvc5ny4qq0fq0" path="res://bitmap/level bitmap/level 9 bitmap.png" id="52_tvvb1"]
+[ext_resource type="Texture2D" uid="uid://bd6ranmv4b7og" path="res://Lock level/level 7 locked.png" id="53_3eeld"]
 [ext_resource type="Texture2D" uid="uid://du7i28spxryne" path="res://level buttons/level 10.png" id="53_cawab"]
+[ext_resource type="Texture2D" uid="uid://evhwlxn23ow4" path="res://Lock level/level 9 locked.png" id="54_hpmhn"]
 [ext_resource type="Texture2D" uid="uid://bh2yafmbfsnnf" path="res://hover levels/level 10 hover.png" id="54_tnidi"]
 [ext_resource type="BitMap" uid="uid://pcpfwqiaaika" path="res://bitmap/level bitmap/level 10 bitmap.png" id="55_pulmb"]
 [ext_resource type="Texture2D" uid="uid://b3g4eh5jycfeg" path="res://level buttons/level 11.png" id="56_2qn31"]
+[ext_resource type="Texture2D" uid="uid://c8cnta4k83ob6" path="res://Lock level/level 8 locked.png" id="56_op5vb"]
 [ext_resource type="Texture2D" uid="uid://ctjv7je0xnu6p" path="res://hover levels/level 11 hover.png" id="57_f0sft"]
 [ext_resource type="BitMap" uid="uid://dqh2hojfg5btx" path="res://bitmap/level bitmap/level 11 bitmap.png" id="58_pwreb"]
 [ext_resource type="Texture2D" uid="uid://gkix6v37uh5c" path="res://level buttons/level 12.png" id="59_ub502"]
@@ -64,12 +73,26 @@
 [ext_resource type="BitMap" uid="uid://pcfm1hvp2bd7" path="res://bitmap/level bitmap/level 12 bitmap.png" id="61_qgn4h"]
 [ext_resource type="Texture2D" uid="uid://8kgv5h1m7iua" path="res://level buttons/level 13.png" id="62_ub502"]
 [ext_resource type="Texture2D" uid="uid://clmxtaycapw8o" path="res://hover levels/level 13 hover.png" id="63_rtm1u"]
+[ext_resource type="Texture2D" uid="uid://btiioluagb63v" path="res://Lock level/level 10 locked.png" id="64_7v6od"]
 [ext_resource type="BitMap" uid="uid://ci5wi8b5j6183" path="res://bitmap/level bitmap/level 13 bitmap.png" id="64_qgn4h"]
 [ext_resource type="Texture2D" uid="uid://btp05a60smaai" path="res://level buttons/level 14.png" id="65_h27en"]
 [ext_resource type="Texture2D" uid="uid://b606npbm5dumf" path="res://hover levels/level 14 hover.png" id="66_oxhpf"]
 [ext_resource type="BitMap" uid="uid://crclpilr6k64t" path="res://bitmap/level bitmap/level 14 bitmap.png" id="67_i2g2e"]
+[ext_resource type="Texture2D" uid="uid://okd0ewl0qxl6" path="res://Lock level/level 11 locked.png" id="68_ibggr"]
 [ext_resource type="Texture2D" uid="uid://bh6r745uk7kav" path="res://hover levels/level 15 hover.png" id="68_mjhkg"]
 [ext_resource type="Texture2D" uid="uid://dorqc46sv7vmm" path="res://level buttons/level 15 bitmap.png" id="68_oxhpf"]
+[ext_resource type="Texture2D" uid="uid://b3a3gg6loyc3x" path="res://level buttons/level 16.png" id="70_mjhkg"]
+[ext_resource type="Texture2D" uid="uid://in36as8udfcd" path="res://hover levels/level 16 hover.png" id="71_d2i5a"]
+[ext_resource type="BitMap" uid="uid://b7wb8bdcofvsn" path="res://bitmap/level bitmap/level 16_bitmap.png" id="72_d2i5a"]
+[ext_resource type="Texture2D" uid="uid://qb67wwa2g5x2" path="res://Lock level/level 12 locked.png" id="72_uydq0"]
+[ext_resource type="Texture2D" uid="uid://bmad2gin1n0x2" path="res://level buttons/level 17.png" id="73_7r6fm"]
+[ext_resource type="Texture2D" uid="uid://dj1f7t4h5600o" path="res://Lock level/level 16 locked.png" id="73_60rs7"]
+[ext_resource type="BitMap" uid="uid://d0b4ar5tsoi2a" path="res://bitmap/level bitmap/level 17 bitmap.png" id="74_553bh"]
+[ext_resource type="Texture2D" uid="uid://bl6f4f8xkki8b" path="res://hover levels/level 17 hover.png" id="74_vieyg"]
+[ext_resource type="Texture2D" uid="uid://bubsel4e2nhxw" path="res://Lock level/level 17 locked.png" id="76_478ny"]
+[ext_resource type="Texture2D" uid="uid://cr5bfbbh6lnbl" path="res://Lock level/level 13 locked.png" id="76_qyt08"]
+[ext_resource type="Texture2D" uid="uid://qvqxnicrttpi" path="res://Lock level/level 14 locked.png" id="80_c3y2a"]
+[ext_resource type="Texture2D" uid="uid://domvwkpnsgwy" path="res://Lock level/level 15 locked.png" id="84_a1ols"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_avv75"]
 animations = [{
@@ -307,7 +330,6 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="level panel" type="PanelContainer" parent="." unique_id=881545838]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -350,6 +372,7 @@ offset_bottom = 204.0
 texture_normal = ExtResource("7_e0csf")
 texture_pressed = ExtResource("15_chbaq")
 texture_hover = ExtResource("15_chbaq")
+texture_disabled = ExtResource("30_vieyg")
 texture_click_mask = ExtResource("8_prtvt")
 ignore_texture_size = true
 stretch_mode = 0
@@ -363,6 +386,7 @@ offset_bottom = 204.0
 texture_normal = ExtResource("12_mf4i2")
 texture_pressed = ExtResource("18_a741d")
 texture_hover = ExtResource("18_a741d")
+texture_disabled = ExtResource("34_sycr6")
 texture_click_mask = ExtResource("13_ofyxv")
 ignore_texture_size = true
 stretch_mode = 0
@@ -376,6 +400,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("20_a741d")
 texture_pressed = ExtResource("21_a1xx6")
 texture_hover = ExtResource("21_a1xx6")
+texture_disabled = ExtResource("38_35x14")
 texture_click_mask = ExtResource("22_nkukd")
 ignore_texture_size = true
 stretch_mode = 0
@@ -389,6 +414,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("23_lgi37")
 texture_pressed = ExtResource("24_t0qm0")
 texture_hover = ExtResource("24_t0qm0")
+texture_disabled = ExtResource("42_w360k")
 texture_click_mask = ExtResource("25_v1101")
 ignore_texture_size = true
 stretch_mode = 0
@@ -402,6 +428,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("26_0ujpo")
 texture_pressed = ExtResource("27_38vr2")
 texture_hover = ExtResource("27_38vr2")
+texture_disabled = ExtResource("46_gm5qy")
 texture_click_mask = ExtResource("28_5srwc")
 ignore_texture_size = true
 stretch_mode = 0
@@ -415,6 +442,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("29_38vr2")
 texture_pressed = ExtResource("30_gpovu")
 texture_hover = ExtResource("30_gpovu")
+texture_disabled = ExtResource("46_py1au")
 texture_click_mask = ExtResource("31_bgpf7")
 ignore_texture_size = true
 stretch_mode = 0
@@ -428,6 +456,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("32_pll5a")
 texture_pressed = SubResource("CompressedTexture2D_bgpf7")
 texture_hover = SubResource("CompressedTexture2D_bgpf7")
+texture_disabled = ExtResource("53_3eeld")
 texture_click_mask = SubResource("BitMap_6nt1w")
 ignore_texture_size = true
 stretch_mode = 0
@@ -441,6 +470,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("47_8gvhq")
 texture_pressed = ExtResource("48_fxnfx")
 texture_hover = ExtResource("48_fxnfx")
+texture_disabled = ExtResource("56_op5vb")
 texture_click_mask = ExtResource("49_kq1hp")
 ignore_texture_size = true
 stretch_mode = 0
@@ -454,6 +484,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("50_b67hu")
 texture_pressed = ExtResource("51_2yxu1")
 texture_hover = ExtResource("51_2yxu1")
+texture_disabled = ExtResource("54_hpmhn")
 texture_click_mask = ExtResource("52_tvvb1")
 ignore_texture_size = true
 stretch_mode = 0
@@ -467,6 +498,7 @@ offset_bottom = 203.0
 texture_normal = ExtResource("53_cawab")
 texture_pressed = ExtResource("54_tnidi")
 texture_hover = ExtResource("54_tnidi")
+texture_disabled = ExtResource("64_7v6od")
 texture_click_mask = ExtResource("55_pulmb")
 ignore_texture_size = true
 stretch_mode = 0
@@ -480,6 +512,7 @@ offset_bottom = 294.0
 texture_normal = ExtResource("56_2qn31")
 texture_pressed = ExtResource("57_f0sft")
 texture_hover = ExtResource("57_f0sft")
+texture_disabled = ExtResource("68_ibggr")
 texture_click_mask = ExtResource("58_pwreb")
 ignore_texture_size = true
 stretch_mode = 0
@@ -493,6 +526,7 @@ offset_bottom = 294.0
 texture_normal = ExtResource("59_ub502")
 texture_pressed = ExtResource("60_rtm1u")
 texture_hover = ExtResource("60_rtm1u")
+texture_disabled = ExtResource("72_uydq0")
 texture_click_mask = ExtResource("61_qgn4h")
 ignore_texture_size = true
 stretch_mode = 0
@@ -506,33 +540,65 @@ offset_bottom = 294.0
 texture_normal = ExtResource("62_ub502")
 texture_pressed = ExtResource("63_rtm1u")
 texture_hover = ExtResource("63_rtm1u")
+texture_disabled = ExtResource("76_qyt08")
 texture_click_mask = ExtResource("64_qgn4h")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="level 14" type="TextureButton" parent="level panel/levels" unique_id=366549702]
 layout_mode = 0
-offset_left = 348.0
+offset_left = 342.0
 offset_top = 206.0
-offset_right = 477.0
+offset_right = 471.0
 offset_bottom = 294.0
 texture_normal = ExtResource("65_h27en")
 texture_pressed = ExtResource("66_oxhpf")
 texture_hover = ExtResource("66_oxhpf")
+texture_disabled = ExtResource("80_c3y2a")
 texture_click_mask = ExtResource("67_i2g2e")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="level 15" type="TextureButton" parent="level panel/levels" unique_id=163830973]
 layout_mode = 0
-offset_left = 445.0
+offset_left = 448.0
 offset_top = 206.0
-offset_right = 574.0
+offset_right = 577.0
 offset_bottom = 294.0
 texture_normal = ExtResource("68_oxhpf")
 texture_pressed = ExtResource("68_mjhkg")
 texture_hover = ExtResource("68_mjhkg")
+texture_disabled = ExtResource("84_a1ols")
 texture_click_mask = ExtResource("61_qgn4h")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="level 16" type="TextureButton" parent="level panel/levels" unique_id=359609897]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 206.0
+offset_right = 675.0
+offset_bottom = 294.0
+texture_normal = ExtResource("70_mjhkg")
+texture_pressed = ExtResource("71_d2i5a")
+texture_hover = ExtResource("71_d2i5a")
+texture_disabled = ExtResource("73_60rs7")
+texture_click_mask = ExtResource("72_d2i5a")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="level 17" type="TextureButton" parent="level panel/levels" unique_id=1059544895]
+visible = false
+layout_mode = 0
+offset_left = 638.0
+offset_top = 206.0
+offset_right = 767.0
+offset_bottom = 294.0
+texture_normal = ExtResource("73_7r6fm")
+texture_pressed = ExtResource("74_vieyg")
+texture_hover = ExtResource("74_vieyg")
+texture_disabled = ExtResource("76_478ny")
+texture_click_mask = ExtResource("74_553bh")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -559,3 +625,4 @@ autoplay = true
 [connection signal="pressed" from="level panel/levels/level 13" to="." method="_on_level_13_pressed"]
 [connection signal="pressed" from="level panel/levels/level 14" to="." method="_on_level_14_pressed"]
 [connection signal="pressed" from="level panel/levels/level 15" to="." method="_on_level_15_pressed"]
+[connection signal="pressed" from="level panel/levels/level 16" to="." method="_on_level_16_pressed"]
