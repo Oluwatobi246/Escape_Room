@@ -481,14 +481,14 @@ size = Vector2(42, 52)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1ou0g"]
 particle_flag_disable_z = true
-emission_shape_offset = Vector3(12, 12, 1)
-direction = Vector3(1, -1, 0)
 spread = 180.0
-initial_velocity_min = 250.0
-initial_velocity_max = 500.0
-gravity = Vector3(0, 98, 0)
+initial_velocity_min = 500.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 980, 0)
+damping_min = 1.5000001
+damping_max = 2.5
 scale_min = 4.0
-scale_max = 4.0
+scale_max = 8.0
 color = Color(0, 0, 0, 1)
 collision_mode = 1
 collision_friction = 0.6
@@ -522,8 +522,7 @@ pitch_scale = 3.0
 [node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1088024007]
 process_mode = 3
 emitting = false
-amount = 30
-lifetime = 1.5
+amount = 20
 one_shot = true
 explosiveness = 1.0
 collision_base_size = 4.0
