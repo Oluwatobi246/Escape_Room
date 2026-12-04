@@ -22,12 +22,17 @@ var gravity: float = ProjectSettings.get_setting(\"physics/2d/default_gravity\")
 @onready var run_sfx: AudioStreamPlayer2D = $RunSFX
 @onready var jump_sfx: AudioStreamPlayer2D = $JumpSFX
 @onready var death_sfx: AudioStreamPlayer2D = $DeathSFX
+@onready var death_particles: GPUParticles2D = $DeathParticles
+
+
 
 var is_dying: bool = false
 
 func _ready() -> void:
 	add_to_group(\"player\") # Helps traps detect the player easily!
-
+	
+	sprite.show()
+	
 func _physics_process(delta: float) -> void:
 	# 1. Handle Gravity
 	if not is_on_floor():
@@ -85,7 +90,8 @@ func die() -> void:
 	
 	# Hide player briefly and reset to starting position
 	set_physics_process(false) # Lock movement during death
-	sprite.play(\"die\")
+	sprite.hide()
+	death_particles.emitting = true
 	death_sfx.play()
 	
 	# 1. Switch to Always mode ONLY when dying so the animation can play
@@ -473,6 +479,21 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nvl01"]
 size = Vector2(42, 52)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1ou0g"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(12, 12, 1)
+direction = Vector3(1, -1, 0)
+spread = 180.0
+initial_velocity_min = 250.0
+initial_velocity_max = 500.0
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 4.0
+color = Color(0, 0, 0, 1)
+collision_mode = 1
+collision_friction = 0.6
+collision_bounce = 0.4
+
 [node name="player" type="CharacterBody2D" unique_id=1144730333]
 script = SubResource("GDScript_n7ghd")
 
@@ -497,3 +518,13 @@ stream = ExtResource("7_g2vtq")
 [node name="DeathSFX" type="AudioStreamPlayer2D" parent="." unique_id=155226972]
 stream = ExtResource("8_g2vtq")
 pitch_scale = 3.0
+
+[node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1088024007]
+process_mode = 3
+emitting = false
+amount = 30
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+collision_base_size = 4.0
+process_material = SubResource("ParticleProcessMaterial_1ou0g")

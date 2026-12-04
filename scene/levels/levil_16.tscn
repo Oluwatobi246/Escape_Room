@@ -35,7 +35,7 @@ size = Vector2(96, 130)
 size = Vector2(5, 99)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dpgol"]
-size = Vector2(6, 173)
+size = Vector2(8, 173)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2e784"]
 size = Vector2(6, 169)
@@ -81,8 +81,6 @@ color = Color(0.5410321, 0.658558, 1, 1)
 [node name="player" parent="." unique_id=1144730333 instance=ExtResource("1_bifnd")]
 position = Vector2(15.000002, 272)
 scale = Vector2(0.6, 0.6)
-collision_layer = 2
-collision_mask = 13
 
 [node name="TRAPS" type="Node2D" parent="." unique_id=466171334]
 
@@ -394,7 +392,7 @@ collision_layer = 8
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/saw 3 trig" unique_id=1928631860]
-position = Vector2(7, -76.5)
+position = Vector2(6, -76.5)
 shape = SubResource("RectangleShape2D_dpgol")
 
 [node name="saw 4 trig" type="Area2D" parent="TRIGGERS" unique_id=606104053]
