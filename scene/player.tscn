@@ -24,7 +24,7 @@ var gravity: float = ProjectSettings.get_setting(\"physics/2d/default_gravity\")
 @onready var death_sfx: AudioStreamPlayer2D = $DeathSFX
 @onready var death_particles: GPUParticles2D = $DeathParticles
 
-
+const DEATH_CHUNK = preload(\"res://scene/death_chunk.tscn\")
 
 var is_dying: bool = false
 
@@ -81,6 +81,53 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+func add_particle_occluders() -> void:
+	var current_level := get_tree().current_scene
+	if current_level == null:
+		return
+	
+	for node in current_level.find_children(\"*\",\"CollisionShape2D\",true,false):
+		var col := node as CollisionShape2D
+		var parent := col.get_parent()
+		
+		# Only add occluders to solid floors/walls (not Area2D triggers or the player)
+		if not (parent is StaticBody2D or parent is AnimatableBody2D):
+			continue
+		if col.disabled or not col.is_visible_in_tree():
+			continue
+		if not (col.shape is RectangleShape2D):
+			continue
+		
+		# Build a 4-corner occluder matching the exact size of the floor's RectangleShape2D
+		var half: Vector2 = (col.shape as RectangleShape2D).size * 0.5
+		var poly := OccluderPolygon2D.new()
+		poly.polygon = PackedVector2Array([
+			Vector2(-half.x, -half.y),
+			Vector2(half.x, -half.y),
+			Vector2(half.x, half.y),
+			Vector2(-half.x, half.y)
+		])
+
+		var occluder := LightOccluder2D.new()
+		occluder.occluder = poly
+		col.add_child(occluder)
+
+func spawn_death_chunks() -> void:
+	for i in range(20):
+		var chunk: RigidBody2D = DEATH_CHUNK.instantiate()
+		
+		# Spawn near the center of the player's body with a tiny random spread
+		chunk.global_position = global_position + Vector2(randf_range(-8, 8), randf_range(-16, 0))
+		
+		# Blast each square outward (left/right) and upward before gravity pulls it down
+		chunk.linear_velocity = Vector2(randf_range(-200.0, 200.0), randf_range(-320.0, -100.0))
+		
+		# Give each square a random spin
+		chunk.angular_velocity = randf_range(-12.0, 12.0)
+		
+		# Add to the level scene safely
+		get_tree().current_scene.add_child.call_deferred(chunk)
+
 func die() -> void:
 	#Prevent the player from dying again when dying action is running
 	if is_dying:
@@ -90,7 +137,11 @@ func die() -> void:
 	
 	# Hide player briefly and reset to starting position
 	set_physics_process(false) # Lock movement during death
+	
+	add_particle_occluders()
+	
 	sprite.hide()
+	
 	death_particles.emitting = true
 	death_sfx.play()
 	
@@ -482,17 +533,17 @@ size = Vector2(42, 52)
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1ou0g"]
 particle_flag_disable_z = true
 spread = 180.0
-initial_velocity_min = 500.0
-initial_velocity_max = 1000.0
+initial_velocity_min = 300.0
+initial_velocity_max = 900.0
 gravity = Vector3(0, 980, 0)
 damping_min = 1.5000001
 damping_max = 2.5
 scale_min = 4.0
-scale_max = 8.0
+scale_max = 4.0
 color = Color(0, 0, 0, 1)
 collision_mode = 1
 collision_friction = 0.6
-collision_bounce = 0.4
+collision_bounce = 0.0
 
 [node name="player" type="CharacterBody2D" unique_id=1144730333]
 script = SubResource("GDScript_n7ghd")

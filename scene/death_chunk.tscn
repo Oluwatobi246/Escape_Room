@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://3xofiq1ir051"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1ou0g"]
+friction = 0.6
+bounce = 0.4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ou0g"]
+size = Vector2(6, 6)
+
+[node name="DeathChunk" type="RigidBody2D" unique_id=282296824]
+process_mode = 3
+physics_material_override = SubResource("PhysicsMaterial_1ou0g")
+gravity_scale = 1.2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1243306582]
+offset_left = 3.0
+offset_top = -3.0
+offset_right = 9.0
+offset_bottom = 3.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=19028519]
+position = Vector2(6, 0)
+shape = SubResource("RectangleShape2D_1ou0g")
