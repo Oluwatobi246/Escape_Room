@@ -9,6 +9,7 @@ size = Vector2(6, 6)
 
 [node name="DeathChunk" type="RigidBody2D" unique_id=282296824]
 process_mode = 3
+collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_1ou0g")
 gravity_scale = 1.2
 
