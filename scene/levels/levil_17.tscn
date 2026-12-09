@@ -13,7 +13,7 @@ size = Vector2(6, 132)
 size = Vector2(1646.0002, 153)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pnvp8"]
-size = Vector2(601.4293, 64.285706)
+size = Vector2(247.14249, 64.285706)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uv6xd"]
 size = Vector2(91.71428, 15.714294)
@@ -119,15 +119,15 @@ shape = SubResource("RectangleShape2D_1ou0g")
 position = Vector2(0, 44.28569)
 
 [node name="ColorRect" type="ColorRect" parent="PART 1/FLOOR/floor 2" unique_id=838367653]
-offset_left = 598.5715
+offset_left = 1277.1428
 offset_top = 507.14285
 offset_right = 1524.2856
 offset_bottom = 571.1428
 color = Color(0.8627451, 0.72156864, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 2" unique_id=104879342]
-position = Vector2(1223.571, 539.2853)
-scale = Vector2(0.9999994, 0.9999994)
+position = Vector2(1400.7139, 539.285)
+scale = Vector2(0.9999992, 0.9999992)
 shape = SubResource("RectangleShape2D_pnvp8")
 
 [node name="push up 1" type="AnimatableBody2D" parent="PART 1/FLOOR" unique_id=414486446]
@@ -159,6 +159,16 @@ color = Color(0.8627451, 0.72156864, 0, 1)
 position = Vector2(-566.4286, 7.8572083)
 scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_nqsbc")
+
+[node name="floor 4" type="StaticBody2D" parent="PART 1/FLOOR" unique_id=627846282]
+position = Vector2(1237.1428, 551.4287)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 4" unique_id=2126810419]
+
+[node name="ColorRect" type="ColorRect" parent="PART 1/FLOOR/floor 4" unique_id=774041756]
+offset_left = -1.4285889
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="SPIKES" type="Node2D" parent="PART 1" unique_id=365534165]
 

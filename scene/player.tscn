@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://1b8l4wvy7d30" path="res://player/Run (32x32).png" id="5_b26j0"]
 [ext_resource type="AudioStream" uid="uid://b4m5eofd15rf3" path="res://Audio/03_Step_grass_03.wav" id="6_hp4bs"]
 [ext_resource type="AudioStream" uid="uid://cnh8c1yabn8s1" path="res://Audio/jump.wav" id="7_g2vtq"]
-[ext_resource type="AudioStream" uid="uid://dwpquasp3bams" path="res://Audio/death.wav" id="8_g2vtq"]
+[ext_resource type="AudioStream" uid="uid://c8x0rwr3h0p87" path="res://Audio/death 2.wav" id="8_g2vtq"]
 
 [sub_resource type="GDScript" id="GDScript_n7ghd"]
 script/source = "extends CharacterBody2D
@@ -588,7 +588,6 @@ stream = ExtResource("7_g2vtq")
 
 [node name="DeathSFX" type="AudioStreamPlayer2D" parent="." unique_id=155226972]
 stream = ExtResource("8_g2vtq")
-pitch_scale = 3.0
 
 [node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1088024007]
 process_mode = 3
