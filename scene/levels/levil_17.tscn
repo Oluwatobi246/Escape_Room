@@ -6,254 +6,45 @@
 [ext_resource type="PackedScene" uid="uid://glrah25e5h8b" path="res://scene/saw.tscn" id="4_pnvp8"]
 [ext_resource type="PackedScene" uid="uid://lm416vwudepn" path="res://scene/trap.tscn" id="5_nqsbc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k62j1"]
-size = Vector2(6, 132)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ou0g"]
-size = Vector2(1646.0002, 153)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pnvp8"]
-size = Vector2(247.14249, 64.285706)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uv6xd"]
-size = Vector2(91.71428, 15.714294)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqsbc"]
-size = Vector2(1470.0002, 64.28572)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmsc"]
-size = Vector2(5, 148)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2e784"]
-size = Vector2(64, 3)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_72v1l"]
-size = Vector2(5, 141)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0qnxq"]
-size = Vector2(64, 1.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kc7p7"]
-size = Vector2(6.714264, 123)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_153h7"]
 size = Vector2(7.6293945e-06, 787.1433)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0henf"]
+size = Vector2(1152, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cajne"]
+size = Vector2(961, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iiuq5"]
+size = Vector2(4, 131)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjc3f"]
+size = Vector2(4, 132)
+
 [node name="levil_17" type="Node2D" unique_id=292815229]
-scale = Vector2(0.7, 0.7)
 script = ExtResource("1_kc7p7")
 
 [node name="CanvasLayer" parent="." unique_id=1030218085 instance=ExtResource("1_oa03p")]
-visible = false
 
 [node name="left" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="0" unique_id=1388673800]
-position = Vector2(-110, 446)
+position = Vector2(-109.99999, 461)
 
 [node name="right" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="1" unique_id=1738402819]
-position = Vector2(551, 444)
+position = Vector2(551, 461)
 
 [node name="up" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="2" unique_id=584869261]
-position = Vector2(1177, 386.00003)
+position = Vector2(1177, 398.00003)
 
 [node name="background" type="ColorRect" parent="." unique_id=1536157153]
-offset_right = 1645.7142
-offset_bottom = 925.71423
+offset_right = 1152.0
+offset_bottom = 648.0
 color = Color(0.5703298, 0.1664589, 0.7072469, 1)
 
 [node name="player" parent="." unique_id=1144730333 instance=ExtResource("2_k62j1")]
-position = Vector2(761.4286, 764.28564)
-scale = Vector2(0.8, 0.8)
+position = Vector2(106, 496)
+scale = Vector2(0.6, 0.6)
 collision_layer = 2
 collision_mask = 13
-
-[node name="PART 1" type="Node2D" parent="." unique_id=1384838701]
-
-[node name="part 1 trigger" type="Area2D" parent="PART 1" unique_id=493872381]
-position = Vector2(194.2857, 304.28574)
-collision_layer = 8
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/part 1 trigger" unique_id=1729291683]
-position = Vector2(687, 429)
-shape = SubResource("RectangleShape2D_k62j1")
-
-[node name="SAW TRAPS" type="Node2D" parent="PART 1" unique_id=1574306095]
-
-[node name="saw" parent="PART 1/SAW TRAPS" unique_id=390407809 instance=ExtResource("4_pnvp8")]
-modulate = Color(0.8627451, 0.72156864, 0, 1)
-position = Vector2(1102.8572, 584.2858)
-scale = Vector2(4.5, 4.5)
-collision_layer = 4
-collision_mask = 2
-
-[node name="saw2" parent="PART 1/SAW TRAPS" unique_id=1353299938 instance=ExtResource("4_pnvp8")]
-modulate = Color(0.8627451, 0.72156864, 0, 1)
-position = Vector2(1587.1428, 317.14282)
-scale = Vector2(4.5, 4.5)
-collision_layer = 4
-collision_mask = 2
-
-[node name="saw3" parent="PART 1/SAW TRAPS" unique_id=1958319840 instance=ExtResource("4_pnvp8")]
-modulate = Color(0.8627451, 0.72156864, 0, 1)
-position = Vector2(1677.1428, 521.4286)
-scale = Vector2(3, 3)
-collision_layer = 4
-collision_mask = 2
-
-[node name="FLOOR" type="Node2D" parent="PART 1" unique_id=1212772552]
-
-[node name="floor 1" type="StaticBody2D" parent="PART 1/FLOOR" unique_id=249030861]
-
-[node name="ColorRect2" type="ColorRect" parent="PART 1/FLOOR/floor 1" unique_id=1801065409]
-offset_top = 787.1428
-offset_right = 1645.7142
-offset_bottom = 940.1428
-color = Color(0.86394596, 0.7230119, 0, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 1" unique_id=1928539788]
-position = Vector2(822.7141, 862.8571)
-scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_1ou0g")
-
-[node name="floor 2" type="StaticBody2D" parent="PART 1/FLOOR" unique_id=1816484733]
-position = Vector2(0, 44.28569)
-
-[node name="ColorRect" type="ColorRect" parent="PART 1/FLOOR/floor 2" unique_id=838367653]
-offset_left = 1277.1428
-offset_top = 507.14285
-offset_right = 1524.2856
-offset_bottom = 571.1428
-color = Color(0.8627451, 0.72156864, 0, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 2" unique_id=104879342]
-position = Vector2(1400.7139, 539.285)
-scale = Vector2(0.9999992, 0.9999992)
-shape = SubResource("RectangleShape2D_pnvp8")
-
-[node name="push up 1" type="AnimatableBody2D" parent="PART 1/FLOOR" unique_id=414486446]
-position = Vector2(1547.1426, 748.57153)
-
-[node name="ColorRect" type="ColorRect" parent="PART 1/FLOOR/push up 1" unique_id=2051495148]
-offset_left = -5.714321
-offset_top = 11.428562
-offset_right = 85.714264
-offset_bottom = 27.142796
-color = Color(0.8627451, 0.72156864, 0, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/push up 1" unique_id=718729010]
-position = Vector2(39.857178, 18.899963)
-scale = Vector2(0.9999996, 0.9999996)
-shape = SubResource("RectangleShape2D_uv6xd")
-
-[node name="floor 3" type="StaticBody2D" parent="PART 1/FLOOR" unique_id=983643195]
-position = Vector2(1477.1428, 308.5714)
-
-[node name="ColorRect" type="ColorRect" parent="PART 1/FLOOR/floor 3" unique_id=1792422731]
-offset_left = -1477.1428
-offset_top = -24.285675
-offset_right = 168.57141
-offset_bottom = 40.0
-color = Color(0.8627451, 0.72156864, 0, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 3" unique_id=1304130029]
-position = Vector2(-566.4286, 7.8572083)
-scale = Vector2(0.99999964, 0.99999964)
-shape = SubResource("RectangleShape2D_nqsbc")
-
-[node name="floor 4" type="StaticBody2D" parent="PART 1/FLOOR" unique_id=627846282]
-position = Vector2(1237.1428, 551.4287)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 4" unique_id=2126810419]
-
-[node name="ColorRect" type="ColorRect" parent="PART 1/FLOOR/floor 4" unique_id=774041756]
-offset_left = -1.4285889
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="SPIKES" type="Node2D" parent="PART 1" unique_id=365534165]
-
-[node name="trap" parent="PART 1/SPIKES" unique_id=598011232 instance=ExtResource("5_nqsbc")]
-modulate = Color(0.8627451, 0.72156864, 0, 1)
-position = Vector2(1317.1426, 775.71436)
-scale = Vector2(0.13, 0.13)
-collision_layer = 4
-collision_mask = 2
-
-[node name="TRIGGERS" type="Node" parent="PART 1" unique_id=958869660]
-
-[node name="saw 1 trig" type="Area2D" parent="PART 1/TRIGGERS" unique_id=1372710189]
-position = Vector2(748, 412)
-collision_layer = 8
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/TRIGGERS/saw 1 trig" unique_id=535385722]
-position = Vector2(-3.5, 64)
-shape = SubResource("RectangleShape2D_dcmsc")
-
-[node name="saw 2 trig" type="Area2D" parent="PART 1/TRIGGERS" unique_id=1833994243]
-position = Vector2(1089, 375)
-collision_layer = 8
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/TRIGGERS/saw 2 trig" unique_id=1869825497]
-position = Vector2(22, 8.5)
-shape = SubResource("RectangleShape2D_2e784")
-
-[node name="saw 3 trig" type="Area2D" parent="PART 1/TRIGGERS" unique_id=1960330857]
-position = Vector2(1011, 375)
-collision_layer = 8
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/TRIGGERS/saw 3 trig" unique_id=315039173]
-position = Vector2(-7.5, -60.5)
-shape = SubResource("RectangleShape2D_72v1l")
-
-[node name="spike 1 trig2" type="Area2D" parent="PART 1/TRIGGERS" unique_id=1850667773]
-position = Vector2(905, 412)
-collision_layer = 8
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/TRIGGERS/spike 1 trig2" unique_id=757874062]
-position = Vector2(-3.5, 64)
-shape = SubResource("RectangleShape2D_dcmsc")
-
-[node name="push up 1 trig" type="Area2D" parent="PART 1/TRIGGERS" unique_id=911243338]
-position = Vector2(1087, 517)
-collision_layer = 8
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/TRIGGERS/push up 1 trig" unique_id=1462431235]
-position = Vector2(24, 13.75)
-shape = SubResource("RectangleShape2D_0qnxq")
-
-[node name="MARKERS" type="Node" parent="PART 1" unique_id=2122702828]
-
-[node name="saw 1 SP" type="Marker2D" parent="PART 1/MARKERS" unique_id=2013657427]
-position = Vector2(772, 595)
-
-[node name="saw 2 SP" type="Marker2D" parent="PART 1/MARKERS" unique_id=9618479]
-position = Vector2(1111, 602)
-
-[node name="saw 3 SP" type="Marker2D" parent="PART 1/MARKERS" unique_id=1491232344]
-position = Vector2(950, 355)
-
-[node name="push up 1 SP" type="Marker2D" parent="PART 1/MARKERS" unique_id=1753418857]
-position = Vector2(1111, 391)
-
-[node name="PART 2" type="Node2D" parent="." unique_id=774558572]
-visible = false
-
-[node name="part 2 trigger" type="Area2D" parent="PART 2" unique_id=1283815464]
-position = Vector2(229.99997, 290.0001)
-collision_layer = 8
-collision_mask = 2
-monitoring = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 2/part 2 trigger" unique_id=1670640437]
-position = Vector2(417.64276, 433.49988)
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_kc7p7")
-disabled = true
 
 [node name="wall" type="StaticBody2D" parent="." unique_id=210950690]
 
@@ -263,18 +54,117 @@ scale = Vector2(0.9999995, 0.9999995)
 shape = SubResource("RectangleShape2D_153h7")
 
 [node name="wall2" type="StaticBody2D" parent="." unique_id=1422312732]
-position = Vector2(1645.7144, 0)
+position = Vector2(1152, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="wall2" unique_id=1283712900]
 position = Vector2(-4.087175e-06, 393.5713)
 scale = Vector2(0.9999995, 0.9999995)
 shape = SubResource("RectangleShape2D_153h7")
 
-[connection signal="body_entered" from="PART 1/part 1 trigger" to="." method="_on_part_1_trigger_body_entered"]
-[connection signal="body_entered" from="PART 1/TRIGGERS/saw 1 trig" to="." method="_on_saw_1_trig_body_entered"]
-[connection signal="body_entered" from="PART 1/TRIGGERS/saw 2 trig" to="." method="_on_saw_2_trig_body_entered"]
-[connection signal="body_entered" from="PART 1/TRIGGERS/saw 3 trig" to="." method="_on_saw_3_trig_body_entered"]
-[connection signal="body_entered" from="PART 1/TRIGGERS/spike 1 trig2" to="." method="_on_spike_1_trig_2_body_entered"]
-[connection signal="body_entered" from="PART 1/TRIGGERS/push up 1 trig" to="." method="_on_push_up_1_trig_body_entered"]
+[node name="TRAP" type="Node" parent="." unique_id=1277387190]
+
+[node name="saw" parent="TRAP" unique_id=390407809 instance=ExtResource("4_pnvp8")]
+modulate = Color(0.8627451, 0.72156864, 0, 1)
+position = Vector2(236, 365)
+scale = Vector2(2.7, 2.7)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw2" parent="TRAP" unique_id=1501265032 instance=ExtResource("4_pnvp8")]
+modulate = Color(0.8627451, 0.72156864, 0, 1)
+position = Vector2(498, 365)
+scale = Vector2(2.7, 2.7)
+collision_layer = 4
+collision_mask = 2
+
+[node name="trap" parent="TRAP" unique_id=598011232 instance=ExtResource("5_nqsbc")]
+modulate = Color(0.8627451, 0.72156864, 0, 1)
+position = Vector2(345, 505.99997)
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
+[node name="trap2" parent="TRAP" unique_id=1196045941 instance=ExtResource("5_nqsbc")]
+modulate = Color(0.8627451, 0.72156864, 0, 1)
+position = Vector2(612, 505.99997)
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
+[node name="FLOOR" type="Node2D" parent="." unique_id=1172158620]
+
+[node name="floor 1" type="StaticBody2D" parent="FLOOR" unique_id=352832469]
+position = Vector2(0, 516)
+
+[node name="ColorRect" type="ColorRect" parent="FLOOR/floor 1" unique_id=1371785306]
+offset_right = 1152.0
+offset_bottom = 132.0
+color = Color(0.8627451, 0.72156864, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FLOOR/floor 1" unique_id=2098129189]
+position = Vector2(576, 66)
+shape = SubResource("RectangleShape2D_0henf")
+
+[node name="floor 2" type="StaticBody2D" parent="FLOOR" unique_id=1454831142]
+position = Vector2(0, 344)
+
+[node name="ColorRect" type="ColorRect" parent="FLOOR/floor 2" unique_id=1212638464]
+offset_right = 1034.0
+offset_bottom = 40.0
+color = Color(0.8627451, 0.72156864, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FLOOR/floor 2" unique_id=1388587779]
+position = Vector2(480.5, 20)
+shape = SubResource("RectangleShape2D_cajne")
+
+[node name="TRAP TRIGGER" type="Node" parent="." unique_id=487495189]
+
+[node name="saw 1 trig" type="Area2D" parent="TRAP TRIGGER" unique_id=1121166793]
+position = Vector2(212, 394)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAP TRIGGER/saw 1 trig" unique_id=397956134]
+position = Vector2(3, 55.5)
+shape = SubResource("RectangleShape2D_iiuq5")
+
+[node name="saw 2 trig" type="Area2D" parent="TRAP TRIGGER" unique_id=437470779]
+position = Vector2(473, 394)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAP TRIGGER/saw 2 trig" unique_id=973035048]
+position = Vector2(3, 55.5)
+shape = SubResource("RectangleShape2D_iiuq5")
+
+[node name="spike 1 trig" type="Area2D" parent="TRAP TRIGGER" unique_id=1326601785]
+position = Vector2(314, 506)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAP TRIGGER/spike 1 trig" unique_id=1629556750]
+position = Vector2(6, -56)
+shape = SubResource("RectangleShape2D_hjc3f")
+
+[node name="spike 2 trig" type="Area2D" parent="TRAP TRIGGER" unique_id=2077159667]
+position = Vector2(580, 506)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAP TRIGGER/spike 2 trig" unique_id=1744527230]
+position = Vector2(6, -56)
+shape = SubResource("RectangleShape2D_hjc3f")
+
+[node name="MARKERS" type="Node" parent="." unique_id=278835804]
+
+[node name="saw 1 SP" type="Marker2D" parent="MARKERS" unique_id=538287082]
+position = Vector2(236, 582)
+
+[node name="saw 2 SP" type="Marker2D" parent="MARKERS" unique_id=325583184]
+position = Vector2(498, 582)
+
+[connection signal="body_entered" from="TRAP TRIGGER/saw 1 trig" to="." method="_on_saw_1_trig_body_entered"]
+[connection signal="body_entered" from="TRAP TRIGGER/saw 2 trig" to="." method="_on_saw_2_trig_body_entered"]
+[connection signal="body_entered" from="TRAP TRIGGER/spike 1 trig" to="." method="_on_spike_1_trig_body_entered"]
 
 [editable path="CanvasLayer"]
