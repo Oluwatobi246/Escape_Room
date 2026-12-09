@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://c05hl0ryad5ga"]
+
+[ext_resource type="Script" uid="uid://drmo2vy20ffv6" path="res://scripts/level script/levil_17.gd" id="1_kc7p7"]
+[ext_resource type="PackedScene" uid="uid://c1bjokt75p354" path="res://scene/canvas_layer.tscn" id="1_oa03p"]
+[ext_resource type="PackedScene" uid="uid://7vsx7vur82p0" path="res://scene/player.tscn" id="2_k62j1"]
+[ext_resource type="PackedScene" uid="uid://glrah25e5h8b" path="res://scene/saw.tscn" id="4_pnvp8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k62j1"]
+size = Vector2(6, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ou0g"]
+size = Vector2(1646.0002, 153)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pnvp8"]
+size = Vector2(554.2858, 64.285706)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kc7p7"]
+size = Vector2(6.714264, 123)
+
+[node name="levil_17" type="Node2D" unique_id=292815229]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_kc7p7")
+
+[node name="CanvasLayer" parent="." unique_id=1030218085 instance=ExtResource("1_oa03p")]
+visible = false
+
+[node name="left" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="0" unique_id=1388673800]
+position = Vector2(-110, 446)
+
+[node name="right" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="1" unique_id=1738402819]
+position = Vector2(551, 444)
+
+[node name="up" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="2" unique_id=584869261]
+position = Vector2(1177, 386.00003)
+
+[node name="background" type="ColorRect" parent="." unique_id=1536157153]
+offset_right = 1645.7142
+offset_bottom = 925.71423
+color = Color(0.5703298, 0.1664589, 0.7072469, 1)
+
+[node name="player" parent="." unique_id=1144730333 instance=ExtResource("2_k62j1")]
+position = Vector2(761.4286, 764.28564)
+scale = Vector2(0.8, 0.8)
+collision_layer = 2
+collision_mask = 13
+
+[node name="PART 1" type="Node2D" parent="." unique_id=1384838701]
+
+[node name="part 1 trigger" type="Area2D" parent="PART 1" unique_id=493872381]
+position = Vector2(194.2857, 304.28574)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/part 1 trigger" unique_id=1729291683]
+position = Vector2(687, 429)
+shape = SubResource("RectangleShape2D_k62j1")
+
+[node name="FLOOR" type="Node2D" parent="PART 1" unique_id=1212772552]
+
+[node name="floor 1" type="StaticBody2D" parent="PART 1/FLOOR" unique_id=249030861]
+
+[node name="ColorRect2" type="ColorRect" parent="PART 1/FLOOR/floor 1" unique_id=1801065409]
+offset_top = 787.1428
+offset_right = 1645.7142
+offset_bottom = 940.1428
+color = Color(0.86394596, 0.7230119, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 1" unique_id=1928539788]
+position = Vector2(822.7141, 862.8571)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_1ou0g")
+
+[node name="floor 2" type="StaticBody2D" parent="PART 1/FLOOR" unique_id=1816484733]
+
+[node name="ColorRect" type="ColorRect" parent="PART 1/FLOOR/floor 2" unique_id=838367653]
+offset_left = 598.5715
+offset_top = 507.14285
+offset_right = 1477.1428
+offset_bottom = 571.1428
+color = Color(0.8627451, 0.72156864, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 1/FLOOR/floor 2" unique_id=104879342]
+position = Vector2(1199.9998, 539.2857)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_pnvp8")
+
+[node name="SAW TRAPS" type="Node2D" parent="PART 1" unique_id=1574306095]
+
+[node name="saw" parent="PART 1/SAW TRAPS" unique_id=390407809 instance=ExtResource("4_pnvp8")]
+modulate = Color(0.8627451, 0.72156864, 0, 1)
+position = Vector2(1102.8572, 540.00006)
+scale = Vector2(4.5, 4.5)
+collision_layer = 4
+collision_mask = 0
+
+[node name="ColorRect" type="ColorRect" parent="PART 1/SAW TRAPS/saw" unique_id=1770520672]
+offset_left = -8.571436
+offset_top = -7.3015976
+offset_right = 10.793646
+offset_bottom = 6.984123
+
+[node name="PART 2" type="Node2D" parent="." unique_id=774558572]
+visible = false
+
+[node name="part 2 trigger" type="Area2D" parent="PART 2" unique_id=1283815464]
+position = Vector2(229.99997, 290.0001)
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PART 2/part 2 trigger" unique_id=1670640437]
+position = Vector2(417.64276, 433.49988)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_kc7p7")
+
+[connection signal="body_entered" from="PART 1/part 1 trigger" to="." method="_on_part_1_trigger_body_entered"]
+
+[editable path="CanvasLayer"]

@@ -31,6 +31,15 @@ var is_dying: bool = false
 func _ready() -> void:
 	add_to_group(\"player\") # Helps traps detect the player easily!
 	
+	sprite.show()
+	
+	# Pre-compile the GPUParticles2D shader invisibly when the level loads
+	#death_particles.modulate.a = 0.0
+	#death_particles.emitting = true
+	#await get_tree().process_frame
+	#death_particles.emitting = false
+	#death_particles.modulate.a = 1.0
+	
 func _physics_process(delta: float) -> void:
 	# 1. Handle Gravity
 	if not is_on_floor():
@@ -549,8 +558,6 @@ spread = 180.0
 initial_velocity_min = 300.0
 initial_velocity_max = 900.0
 gravity = Vector3(0, 980, 0)
-damping_min = 1.5000001
-damping_max = 2.5
 scale_min = 4.0
 scale_max = 6.0
 color = Color(0, 0, 0, 1)

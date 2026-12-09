@@ -2,7 +2,7 @@ extends Control
 
 @onready var level_1: TextureButton = $"level 1"
 @onready var level_2: TextureButton = $"level 2"
-
+"""
 func _ready() -> void:
 	# Update buttons when opening Main Menu
 	update_level(GameManager.max_unlocked_level)
@@ -33,3 +33,4 @@ func update_level(num: int) -> void:
 	$"level 14".disabled = num < 14
 	$"level 15".disabled = num < 15
 	$"level 16".disabled = num < 16
+"""

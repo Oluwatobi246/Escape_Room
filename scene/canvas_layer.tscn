@@ -59,7 +59,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("9_ky4sp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 25.0
 }]
@@ -91,7 +91,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("9_ky4sp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 25.0
 }]
@@ -301,8 +301,8 @@ action = "ui_left"
 visibility_mode = 1
 
 [node name="right" type="TouchScreenButton" parent="MobileButtons" unique_id=1738402819]
-position = Vector2(539, 384)
-scale = Vector2(-0.7, 0.6)
+position = Vector2(551, 381.00003)
+scale = Vector2(-0.729, 0.625)
 texture_normal = ExtResource("19_fqykr")
 texture_pressed = ExtResource("24_ums5s")
 shape = SubResource("RectangleShape2D_7qnmm")
