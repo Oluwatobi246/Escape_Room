@@ -588,6 +588,7 @@ stream = ExtResource("7_g2vtq")
 
 [node name="DeathSFX" type="AudioStreamPlayer2D" parent="." unique_id=155226972]
 stream = ExtResource("8_g2vtq")
+pitch_scale = 1.3
 
 [node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1088024007]
 process_mode = 3

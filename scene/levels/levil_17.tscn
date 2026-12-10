@@ -341,7 +341,7 @@ position = Vector2(0, 516)
 [node name="ColorRect" type="ColorRect" parent="FLOOR/floor 1" unique_id=1371785306]
 offset_right = 1152.0
 offset_bottom = 132.0
-color = Color(0.86, 0.7381667, 0.12899998, 1)
+color = Color(0.71, 0.6106, 0.113600016, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FLOOR/floor 1" unique_id=2098129189]
 position = Vector2(576, 66)
@@ -947,6 +947,11 @@ position = Vector2(387, 105)
 stream = ExtResource("6_72v1l")
 volume_db = 24.0
 pitch_scale = 7.0
+
+[node name="spikes sound" type="AudioStreamPlayer2D" parent="." unique_id=1319449626]
+stream = ExtResource("6_72v1l")
+volume_db = 24.0
+pitch_scale = 5.0
 
 [connection signal="body_entered" from="FLOOR/move floor 1/open trig" to="." method="_on_open_trig_body_entered"]
 [connection signal="body_entered" from="TRAP TRIGGER/saw 1 trig" to="." method="_on_saw_1_trig_body_entered"]
