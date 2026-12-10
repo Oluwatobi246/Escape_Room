@@ -78,4 +78,5 @@ func _on_level_15_pressed() -> void:
 		GameManager.load_level(15)
 
 func _on_level_16_pressed() -> void:
-	lock_level($"level panel/levels/level 16", 16)
+	if not $"level panel/levels/level 16".disabled:
+		GameManager.load_level(16)
