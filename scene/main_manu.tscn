@@ -589,11 +589,10 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="level 17" type="TextureButton" parent="level panel/levels" unique_id=1059544895]
-visible = false
 layout_mode = 0
-offset_left = 638.0
+offset_left = 639.0
 offset_top = 206.0
-offset_right = 767.0
+offset_right = 768.0
 offset_bottom = 294.0
 texture_normal = ExtResource("73_7r6fm")
 texture_pressed = ExtResource("74_vieyg")
@@ -627,3 +626,4 @@ autoplay = true
 [connection signal="pressed" from="level panel/levels/level 14" to="." method="_on_level_14_pressed"]
 [connection signal="pressed" from="level panel/levels/level 15" to="." method="_on_level_15_pressed"]
 [connection signal="pressed" from="level panel/levels/level 16" to="." method="_on_level_16_pressed"]
+[connection signal="pressed" from="level panel/levels/level 17" to="." method="_on_level_17_pressed"]
