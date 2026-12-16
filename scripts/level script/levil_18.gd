@@ -7,6 +7,8 @@ var vertical_direction = 1
 
 func _ready() -> void:
 	player.set_physics_process(false)
+	
+	$TRAPS/trap.hide()
 			
 func _on_death_body_entered(body: Node2D) -> void:
 	if not (body.name == "player" or body.is_in_group("player")):
@@ -30,4 +32,46 @@ func _physics_process(delta: float) -> void:
 		else:
 			player.velocity.y += player.gravity * vertical_direction * delta
 		
+	# 3. Normal left/right walking speed
+	var direction := Input.get_axis("ui_left", "ui_right")
+	if direction != 0:
+		player.velocity.x = direction * player.SPEED
+		player.sprite.flip_h = (direction < 0)
+	else:
+		player.velocity.x = move_toward(player.velocity.x, 0.0, player.SPEED)
 	
+	# 4. Play the right animation on both floor and ceiling
+	if not on_surface:
+		player.run_sfx.stop()
+		if (vertical_direction == 1 and player.velocity.y < 0) or (vertical_direction == -1 and player.velocity.y > 0):
+			player.sprite.play("jump")
+		else:
+			player.sprite.play("fall")
+	elif direction != 0:
+		player.sprite.play("run")
+		if not player.run_sfx.playing:
+			player.run_sfx.play()
+	else:
+		player.sprite.play("idle")
+		player.run_sfx.stop()
+
+	# 5. Apply movement once per frame
+	player.move_and_slide()
+
+
+func _on_trap_1_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAP TRIGGERS/trap 1 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap.show()
+
+
+func _on_trap_1_off_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/trap 1 off trig/CollisionShape2D".set_deferred("disabled", true)
+	
+	$"TRAP TRIGGERS/trap 1 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap.set_deferred("monitoring", false)
