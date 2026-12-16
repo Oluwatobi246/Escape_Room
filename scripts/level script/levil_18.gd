@@ -9,7 +9,12 @@ func _ready() -> void:
 	player.set_physics_process(false)
 	
 	$TRAPS/trap.hide()
-			
+	$TRAPS/trap2.hide()
+	$TRAPS/trap3.hide()
+	$TRAPS/trap4.hide()
+	$TRAPS/trap5.hide()
+	
+	
 func _on_death_body_entered(body: Node2D) -> void:
 	if not (body.name == "player" or body.is_in_group("player")):
 		return
@@ -75,3 +80,53 @@ func _on_trap_1_off_trig_body_entered(body: Node2D) -> void:
 	
 	$"TRAP TRIGGERS/trap 1 trig/CollisionShape2D".set_deferred("disabled", true)
 	$TRAPS/trap.set_deferred("monitoring", false)
+	
+	$"TRIGGERS/floor 2 trig/CollisionShape2D".set_deferred("disabled", true)
+
+
+func _on_floor_2_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/floor 2 trig/CollisionShape2D".set_deferred("disabled", true)
+	$"FLOOR/floor 3".hide()
+	$"FLOOR/floor 3/CollisionShape2D".set_deferred("disabled", true)
+
+
+func _on_trap_2_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAP TRIGGERS/trap 2 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap2.show()
+
+
+func _on_trap_2_off_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/trap 2 off trig/CollisionShape2D".set_deferred("disabled", true)
+	$"TRAP TRIGGERS/trap 2 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap2.hide()
+	$TRAPS/trap2.set_deferred("monitoring", false)
+	$TRAPS/trap.hide()
+
+
+func _on_trap_3_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAP TRIGGERS/trap 3 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap3.show()
+	$TRAPS/trap4.show()
+
+
+func _on_trap_3_on_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRIGGERS/trap 3 on trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap3.show()
+	$TRAPS/trap5.show()
+	$"TRAP TRIGGERS/trap 3 trig/CollisionShape2D".set_deferred("disabled", true)
+	
