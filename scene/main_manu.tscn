@@ -93,6 +93,10 @@
 [ext_resource type="Texture2D" uid="uid://cr5bfbbh6lnbl" path="res://Lock level/level 13 locked.png" id="76_qyt08"]
 [ext_resource type="Texture2D" uid="uid://qvqxnicrttpi" path="res://Lock level/level 14 locked.png" id="80_c3y2a"]
 [ext_resource type="Texture2D" uid="uid://domvwkpnsgwy" path="res://Lock level/level 15 locked.png" id="84_a1ols"]
+[ext_resource type="Texture2D" uid="uid://bminbkm0xe8jw" path="res://level buttons/level 18.png" id="93_3eeld"]
+[ext_resource type="Texture2D" uid="uid://b2q44xp1pjyij" path="res://hover levels/level 18 hover.png" id="94_op5vb"]
+[ext_resource type="Texture2D" uid="uid://dgcg57no0wwg5" path="res://Lock level/level 18 locked.png" id="95_7v6od"]
+[ext_resource type="BitMap" uid="uid://kbb0h70jimgk" path="res://bitmap/level bitmap/level 18 bitmap.png" id="96_ibggr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_avv75"]
 animations = [{
@@ -330,7 +334,6 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="level panel" type="PanelContainer" parent="." unique_id=881545838]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -602,6 +605,20 @@ texture_click_mask = ExtResource("74_553bh")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="level 18" type="TextureButton" parent="level panel/levels" unique_id=2079816895]
+layout_mode = 0
+offset_left = 739.0
+offset_top = 206.0
+offset_right = 868.0
+offset_bottom = 294.0
+texture_normal = ExtResource("93_3eeld")
+texture_pressed = ExtResource("94_op5vb")
+texture_hover = ExtResource("94_op5vb")
+texture_disabled = ExtResource("95_7v6od")
+texture_click_mask = ExtResource("96_ibggr")
+ignore_texture_size = true
+stretch_mode = 0
+
 [node name="menu music" type="AudioStreamPlayer2D" parent="." unique_id=1081290876]
 stream = ExtResource("12_avv75")
 autoplay = true
@@ -627,3 +644,4 @@ autoplay = true
 [connection signal="pressed" from="level panel/levels/level 15" to="." method="_on_level_15_pressed"]
 [connection signal="pressed" from="level panel/levels/level 16" to="." method="_on_level_16_pressed"]
 [connection signal="pressed" from="level panel/levels/level 17" to="." method="_on_level_17_pressed"]
+[connection signal="pressed" from="level panel/levels/level 18" to="." method="_on_level_18_pressed"]
