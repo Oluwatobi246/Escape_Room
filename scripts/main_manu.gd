@@ -88,3 +88,7 @@ func _on_level_17_pressed() -> void:
 func _on_level_18_pressed() -> void:
 	if not $"level panel/levels/level 18".disabled:
 		GameManager.load_level(18)
+
+func _on_level_19_pressed() -> void:
+	if not $"level panel/levels/level 19".disabled:
+		GameManager.load_level(19)

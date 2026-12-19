@@ -3,7 +3,6 @@ extends Node2D
 @onready var player: Player = $player
 
 var vertical_direction = 1
-"213f12"
 
 func _ready() -> void:
 	player.set_physics_process(false)
