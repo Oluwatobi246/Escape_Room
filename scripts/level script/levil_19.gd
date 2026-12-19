@@ -15,10 +15,26 @@ func _ready() -> void:
 	$TRAPS/trap4.hide()
 	$TRAPS/trap5.hide()
 	$TRAPS/trap6.hide()
+	$TRAPS/trap12.hide()
 	$"FLOOR/up floor 4/trap7".hide()
 	$TRAPS/trap8.hide()
+	$TRAPS/trap9.hide()
+	$TRAPS/trap10.hide()
+	$TRAPS/trap10.set_deferred("monitoring", false)
+	$TRAPS/trap11.hide()
+	$TRAPS/trap11.set_deferred("monitoring", false)
+	$TRAPS/trap13.hide()
 	
 	$"FLOOR/up floor 5".hide()
+	
+	$"FLOOR/up floor 7".hide()
+	$"FLOOR/up floor 7/CollisionShape2D".set_deferred("disabled", true)
+	
+	$"FLOOR/up floor 8".hide()
+	$"FLOOR/up floor 8/CollisionShape2D".set_deferred("disabled", true)
+	
+	
+	
 	
 func _on_death_body_entered(body: Node2D) -> void:
 	if not(body.name == "player" or body.is_in_group("player")):
@@ -146,6 +162,9 @@ func _on_up_floor_4_on_trig_body_entered(body: Node2D) -> void:
 	$"TRAPS TRIGGER/up floor 4 on trig/CollisionShape2D".set_deferred("disabled", true)
 	$"TRAPS TRIGGER/up floor 4 trig".set_deferred("monitoring", true)
 	$"TRAPS TRIGGER/down floor 2 trig".set_deferred("monitoring", false)
+	$"TRAPS TRIGGER/trap 9 trig/CollisionShape2D".set_deferred("disabled", true)
+	$"TRAPS TRIGGER/up floor 7_8 trig".set_deferred("monitoring", true)
+
 
 func _on_up_floor_4_trig_body_entered(body: Node2D) -> void:
 	if not(body.name == "player" or body.is_in_group("player")):
@@ -160,3 +179,35 @@ func _on_up_floor_4_trig_body_entered(body: Node2D) -> void:
 		$"FLOOR/up floor 4", "global_position:x",
 		$"MARKERS/up floor 4".global_position.x, 0.08
 	)
+
+
+func _on_trap_9_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAPS TRIGGER/trap 9 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap9.show()
+
+
+func _on_up_floor_7_8_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAPS TRIGGER/up floor 7_8 trig/CollisionShape2D".set_deferred("disabled", true)
+	$TRAPS/trap12.show()
+	$TRAPS/trap13.show()
+	$TRAPS/trap10.show()
+	$TRAPS/trap10.set_deferred("monitoring", true)
+	$TRAPS/trap11.show()
+	$TRAPS/trap11.set_deferred("monitoring", true)
+	$"FLOOR/up floor 7".show()
+	$"FLOOR/up floor 7/CollisionShape2D".set_deferred("disabled", false)
+	
+	$"FLOOR/up floor 8".show()
+	$"FLOOR/up floor 8/CollisionShape2D".set_deferred("disabled", false)
+	
+func _on_trap_13_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAPS TRIGGER/trap 13/CollisionShape2D".set_deferred("disabled", true)
