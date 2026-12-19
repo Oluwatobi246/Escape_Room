@@ -15,6 +15,10 @@ func _ready() -> void:
 	$TRAPS/trap4.hide()
 	$TRAPS/trap5.hide()
 	$TRAPS/trap6.hide()
+	$"FLOOR/up floor 4/trap7".hide()
+	$TRAPS/trap8.hide()
+	
+	$"FLOOR/up floor 5".hide()
 	
 func _on_death_body_entered(body: Node2D) -> void:
 	if not(body.name == "player" or body.is_in_group("player")):
@@ -28,18 +32,25 @@ func _on_death_2_body_entered(body: Node2D) -> void:
 	if body.has_method("die"):
 		body.die()
 		
+
+func start_moving_wall() -> void:
+	if moving_floor_start:
+		return
+
+	moving_floor_start = true
+	var moving_wall := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	moving_wall.tween_property(
+		$"FLOOR/moving wall",
+		"global_position:x",
+		$"MARKERS/moving wall SP".global_position.x,
+		40.0 
+	)
+			
 func _physics_process(delta: float) -> void:
 	var on_surface: bool = player.is_on_floor() or player.is_on_ceiling()
 	
 	if Input.is_action_just_pressed("ui_accept") and on_surface:
-		moving_floor_start = true
-		if moving_floor_start == true:
-			var moving_wall = create_tween()
-			moving_wall.tween_property(
-				$"FLOOR/moving wall", "global_position:x",
-				$"MARKERS/moving wall SP".global_position.x, 40.0
-			)
-		
+		start_moving_wall()
 		vertical_direction = -vertical_direction
 		player.velocity.y = 350 * vertical_direction
 		player.sprite.flip_v = (vertical_direction < 0)
@@ -55,13 +66,7 @@ func _physics_process(delta: float) -> void:
 	# 3. Normal left/right walking speed
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction != 0:
-		moving_floor_start = true
-		if moving_floor_start == true:
-			var moving_wall = create_tween()
-			moving_wall.tween_property(
-				$"FLOOR/moving wall", "global_position:x",
-				$"MARKERS/moving wall SP".global_position.x, 40.0
-			)
+		start_moving_wall()
 		player.velocity.x = direction * player.SPEED
 		player.sprite.flip_h = (direction < 0)
 	else:
@@ -124,3 +129,34 @@ func _on_trap_5_body_entered(body: Node2D) -> void:
 	
 	$"TRAPS TRIGGER/trap 5/CollisionShape2D".set_deferred("disabled", true)
 	$TRAPS/trap5.show()
+
+
+func _on_down_floor_2_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAPS TRIGGER/down floor 2 trig/CollisionShape2D".set_deferred("disabled", true)
+	$"FLOOR/down floor 3".hide()
+	$"FLOOR/down floor 3/CollisionShape2D".set_deferred("disabled", true)
+
+func _on_up_floor_4_on_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAPS TRIGGER/up floor 4 on trig/CollisionShape2D".set_deferred("disabled", true)
+	$"TRAPS TRIGGER/up floor 4 trig".set_deferred("monitoring", true)
+	$"TRAPS TRIGGER/down floor 2 trig".set_deferred("monitoring", false)
+
+func _on_up_floor_4_trig_body_entered(body: Node2D) -> void:
+	if not(body.name == "player" or body.is_in_group("player")):
+		return
+	
+	$"TRAPS TRIGGER/up floor 4 trig/CollisionShape2D".set_deferred("disabled", true)
+	$"FLOOR/up floor 5".show()
+	$TRAPS/trap8.show()
+	$"FLOOR/up floor 4/trap7".show()
+	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(
+		$"FLOOR/up floor 4", "global_position:x",
+		$"MARKERS/up floor 4".global_position.x, 0.08
+	)
