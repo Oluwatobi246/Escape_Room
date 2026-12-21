@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c1bjokt75p354" path="res://scene/canvas_layer.tscn" id="1_vvysr"]
 [ext_resource type="PackedScene" uid="uid://lm416vwudepn" path="res://scene/trap.tscn" id="3_5afym"]
 [ext_resource type="PackedScene" uid="uid://7vsx7vur82p0" path="res://scene/player.tscn" id="4_afw7x"]
+[ext_resource type="PackedScene" uid="uid://glrah25e5h8b" path="res://scene/saw.tscn" id="5_pls0o"]
+[ext_resource type="Texture2D" uid="uid://8hdcpr8fn7f1" path="res://assets/Portal-Spinning-Tintable.png" id="6_23swp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ou0g"]
 size = Vector2(84, 648)
@@ -37,6 +39,76 @@ size = Vector2(8, 59)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pls0o"]
 size = Vector2(20, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ho1lq"]
+size = Vector2(19, 67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsv68"]
+size = Vector2(21, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jun86"]
+atlas = ExtResource("6_23swp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1gif"]
+atlas = ExtResource("6_23swp")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3spp2"]
+atlas = ExtResource("6_23swp")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldjcl"]
+atlas = ExtResource("6_23swp")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_212yw"]
+atlas = ExtResource("6_23swp")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfcln"]
+atlas = ExtResource("6_23swp")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fqcn"]
+atlas = ExtResource("6_23swp")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2k0rv"]
+atlas = ExtResource("6_23swp")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1ou0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jun86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1gif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3spp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldjcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_212yw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kfcln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fqcn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2k0rv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
 
 [node name="levil_20" type="Node2D" unique_id=33678033]
 script = ExtResource("1_p6m6a")
@@ -198,23 +270,35 @@ shape = SubResource("RectangleShape2D_dcmsc")
 position = Vector2(356, 529)
 
 [node name="ColorRect" type="ColorRect" parent="FLOOR/gate doors" unique_id=165320819]
-offset_right = 133.0
+offset_right = 84.0
 offset_bottom = 44.0
 color = Color(0.6117647, 0, 0.03137255, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="FLOOR/gate doors" unique_id=257605315]
-offset_left = 133.0
-offset_right = 269.0
+offset_left = 84.0
+offset_right = 172.0
 offset_bottom = 44.0
 color = Color(0.6117647, 0, 0.03137255, 1)
 
 [node name="ColorRect3" type="ColorRect" parent="FLOOR/gate doors" unique_id=109866306]
-offset_left = 269.0
-offset_right = 401.0
+offset_left = 172.0
+offset_right = 255.0
 offset_bottom = 44.0
 color = Color(0.6117647, 0, 0.03137255, 1)
 
-[node name="TRAPS" type="Node" parent="." unique_id=1450425020]
+[node name="ColorRect4" type="ColorRect" parent="FLOOR/gate doors" unique_id=793278839]
+offset_left = 255.0
+offset_right = 333.0
+offset_bottom = 44.0
+color = Color(0.6117647, 0, 0.03137255, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="FLOOR/gate doors" unique_id=49419498]
+offset_left = 326.0
+offset_right = 402.0
+offset_bottom = 44.0
+color = Color(0.6117647, 0, 0.03137255, 1)
+
+[node name="TRAPS" type="Node" parent="." unique_id=1604795845]
 
 [node name="trap 1" type="Node2D" parent="TRAPS" unique_id=1934123466]
 position = Vector2(0, -80)
@@ -261,10 +345,263 @@ scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
 
-[node name="trap7" parent="TRAPS" unique_id=1520243800 instance=ExtResource("3_5afym")]
+[node name="saw 1" type="Node2D" parent="TRAPS" unique_id=218331084]
+position = Vector2(0, 460)
+
+[node name="saw" parent="TRAPS/saw 1" unique_id=390407809 instance=ExtResource("5_pls0o")]
 modulate = Color(0.6117647, 0, 0.03137255, 1)
-position = Vector2(776, 156)
-scale = Vector2(0.13, 0.13)
+position = Vector2(406, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw2" parent="TRAPS/saw 1" unique_id=2037877703 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(697, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw3" parent="TRAPS/saw 1" unique_id=186910638 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(451.00003, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw4" parent="TRAPS/saw 1" unique_id=303038692 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(501, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw5" parent="TRAPS/saw 1" unique_id=96601604 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(600, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw6" parent="TRAPS/saw 1" unique_id=775380704 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(651, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw7" parent="TRAPS/saw 1" unique_id=1730634079 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(550, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw 2" type="Node2D" parent="TRAPS" unique_id=1717011647]
+position = Vector2(0, 460)
+
+[node name="saw" parent="TRAPS/saw 2" unique_id=308154175 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(406, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw2" parent="TRAPS/saw 2" unique_id=720452757 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(697, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw3" parent="TRAPS/saw 2" unique_id=391148465 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(451.00003, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw4" parent="TRAPS/saw 2" unique_id=1751901725 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(501, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw5" parent="TRAPS/saw 2" unique_id=2105453712 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(600, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw6" parent="TRAPS/saw 2" unique_id=1907954353 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(651, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw7" parent="TRAPS/saw 2" unique_id=536018764 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(550, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw 3" type="Node2D" parent="TRAPS" unique_id=1902798321]
+position = Vector2(0, 460)
+
+[node name="saw" parent="TRAPS/saw 3" unique_id=358185225 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(406, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw2" parent="TRAPS/saw 3" unique_id=2031631856 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(697, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw3" parent="TRAPS/saw 3" unique_id=1074623410 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(451.00003, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw4" parent="TRAPS/saw 3" unique_id=250841026 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(501, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw5" parent="TRAPS/saw 3" unique_id=1006934492 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(600, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw6" parent="TRAPS/saw 3" unique_id=1471183009 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(651, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw7" parent="TRAPS/saw 3" unique_id=1551969009 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(550, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw 4" type="Node2D" parent="TRAPS" unique_id=553394463]
+position = Vector2(0, 460)
+
+[node name="saw" parent="TRAPS/saw 4" unique_id=855455354 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(406, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw2" parent="TRAPS/saw 4" unique_id=643063501 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(697, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw3" parent="TRAPS/saw 4" unique_id=1560955834 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(451.00003, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw4" parent="TRAPS/saw 4" unique_id=1627001608 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(501, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw5" parent="TRAPS/saw 4" unique_id=1014786596 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(600, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw6" parent="TRAPS/saw 4" unique_id=1113085661 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(651, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw7" parent="TRAPS/saw 4" unique_id=277904683 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(550, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw 5" type="Node2D" parent="TRAPS" unique_id=694345455]
+position = Vector2(0, 460)
+
+[node name="saw" parent="TRAPS/saw 5" unique_id=1891156559 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(406, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw2" parent="TRAPS/saw 5" unique_id=1747202203 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(697, 138)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw3" parent="TRAPS/saw 5" unique_id=1714466727 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(451.00003, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw4" parent="TRAPS/saw 5" unique_id=599101558 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(501, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw5" parent="TRAPS/saw 5" unique_id=1944525198 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(600, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw6" parent="TRAPS/saw 5" unique_id=726867257 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(651, 183)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw7" parent="TRAPS/saw 5" unique_id=164626013 instance=ExtResource("5_pls0o")]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(550, 183)
+scale = Vector2(3, 3)
 collision_layer = 4
 collision_mask = 2
 
@@ -289,7 +626,7 @@ position = Vector2(-2, -18)
 shape = SubResource("RectangleShape2D_hjc3f")
 
 [node name="gate door 2" type="Area2D" parent="TRAPS TRIGGER" unique_id=1457013572]
-position = Vector2(343, 239)
+position = Vector2(758, 237)
 collision_layer = 8
 collision_mask = 2
 
@@ -298,12 +635,87 @@ position = Vector2(-6, -19.5)
 shape = SubResource("RectangleShape2D_afw7x")
 
 [node name="gate door 3" type="Area2D" parent="TRAPS TRIGGER" unique_id=1280547937]
-position = Vector2(776, 404)
+position = Vector2(753, 404)
 collision_layer = 8
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TRAPS TRIGGER/gate door 3" unique_id=765163102]
 position = Vector2(0, -17)
 shape = SubResource("RectangleShape2D_pls0o")
+
+[node name="gate door 4" type="Area2D" parent="TRAPS TRIGGER" unique_id=657343544]
+position = Vector2(343, 155)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAPS TRIGGER/gate door 4" unique_id=943635994]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_pls0o")
+
+[node name="gate door 5" type="Area2D" parent="TRAPS TRIGGER" unique_id=234530976]
+position = Vector2(343, 322)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAPS TRIGGER/gate door 5" unique_id=619048095]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_pls0o")
+
+[node name="trap 7 trig" type="Area2D" parent="TRAPS TRIGGER" unique_id=127147723]
+position = Vector2(554, 501)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAPS TRIGGER/trap 7 trig" unique_id=916925117]
+position = Vector2(1.5, -23.5)
+shape = SubResource("RectangleShape2D_ho1lq")
+
+[node name="saw 1" type="Area2D" parent="TRAPS TRIGGER" unique_id=824683266]
+position = Vector2(554, 138)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRAPS TRIGGER/saw 1" unique_id=1254793654]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_tsv68")
+
+[node name="MARKERS" type="Node" parent="." unique_id=752922156]
+
+[node name="gate door 1" type="Marker2D" parent="MARKERS" unique_id=1839743988]
+position = Vector2(356, 573)
+
+[node name="gate door 2" type="Marker2D" parent="MARKERS" unique_id=1145416590]
+position = Vector2(440, 573)
+
+[node name="gate door 3" type="Marker2D" parent="MARKERS" unique_id=318176823]
+position = Vector2(528, 573)
+
+[node name="gate door 4" type="Marker2D" parent="MARKERS" unique_id=1162722972]
+position = Vector2(611, 573)
+
+[node name="gate door 5" type="Marker2D" parent="MARKERS" unique_id=38977847]
+position = Vector2(682, 573)
+
+[node name="saw 1" type="Marker2D" parent="MARKERS" unique_id=82334812]
+position = Vector2(406, 138)
+
+[node name="saw 2" type="Marker2D" parent="MARKERS" unique_id=1146429390]
+position = Vector2(697, 138)
+
+[node name="portal SP" type="Marker2D" parent="MARKERS" unique_id=468661485]
+position = Vector2(375, 551)
+
+[node name="Gate portal" type="AnimatedSprite2D" parent="." unique_id=1778883853]
+modulate = Color(0.6117647, 0, 0.03137255, 1)
+position = Vector2(424, 478)
+sprite_frames = SubResource("SpriteFrames_1ou0g")
+autoplay = "default"
+
+[connection signal="body_entered" from="TRAPS TRIGGER/trap 1 trig" to="." method="_on_trap_1_trig_body_entered"]
+[connection signal="body_entered" from="TRAPS TRIGGER/gate door 1" to="." method="_on_gate_door_1_body_entered"]
+[connection signal="body_entered" from="TRAPS TRIGGER/gate door 2" to="." method="_on_gate_door_2_body_entered"]
+[connection signal="body_entered" from="TRAPS TRIGGER/gate door 3" to="." method="_on_gate_door_3_body_entered"]
+[connection signal="body_entered" from="TRAPS TRIGGER/gate door 4" to="." method="_on_gate_door_4_body_entered"]
+[connection signal="body_entered" from="TRAPS TRIGGER/gate door 5" to="." method="_on_gate_door_5_body_entered"]
 
 [editable path="CanvasLayer"]
