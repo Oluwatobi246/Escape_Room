@@ -16,6 +16,7 @@ var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 const DEATH_CHUNK = preload("res://scene/death_chunk.tscn")
 
 var is_dying: bool = false
+var can_jump = true
 
 func _ready() -> void:
 	add_to_group("player") # Helps traps detect the player easily!
@@ -40,6 +41,9 @@ func _physics_process(delta: float) -> void:
 
 	# 2. Handle Jump
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		if not can_jump:
+			return
+		
 		velocity.y = JUMP_VELOCITY
 		jump_sfx.play()
 
