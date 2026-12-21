@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://ux0mwf2e6wi1"
+path="res://.godot/imported/level  20 bitmap.png-7731cedc590d4b45b9b4056cb5c1eccb.res"
+
+[deps]
+
+source_file="res://bitmap/level bitmap/level  20 bitmap.png"
+dest_files=["res://.godot/imported/level  20 bitmap.png-7731cedc590d4b45b9b4056cb5c1eccb.res"]
+
+[params]
+
+create_from=0
+threshold=0.0

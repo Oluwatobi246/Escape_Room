@@ -100,6 +100,10 @@
 [ext_resource type="Texture2D" uid="uid://che2icdlsafoy" path="res://level buttons/level 19.png" id="97_7v6od"]
 [ext_resource type="BitMap" uid="uid://ddtinryp41te5" path="res://bitmap/level bitmap/level 19 bitmap.png" id="98_ibggr"]
 [ext_resource type="Texture2D" uid="uid://cvmp0n2cckysi" path="res://hover levels/level 19 hover.png" id="98_uydq0"]
+[ext_resource type="Texture2D" uid="uid://dglxk5f0a4gmp" path="res://level buttons/level  20.png" id="100_c3y2a"]
+[ext_resource type="Texture2D" uid="uid://bjp7gpwb87pjh" path="res://hover levels/level 20 hover.png" id="101_a1ols"]
+[ext_resource type="Texture2D" uid="uid://esjss7oegalc" path="res://Lock level/level 20 locked.png" id="102_mrfds"]
+[ext_resource type="BitMap" uid="uid://ux0mwf2e6wi1" path="res://bitmap/level bitmap/level  20 bitmap.png" id="103_a1ols"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_avv75"]
 animations = [{
@@ -637,6 +641,20 @@ texture_click_mask = ExtResource("98_ibggr")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="level 20" type="TextureButton" parent="level panel/levels" unique_id=1451256898]
+layout_mode = 0
+offset_left = 938.0
+offset_top = 209.0
+offset_right = 1067.0
+offset_bottom = 297.0
+texture_normal = ExtResource("100_c3y2a")
+texture_pressed = ExtResource("101_a1ols")
+texture_hover = ExtResource("101_a1ols")
+texture_disabled = ExtResource("102_mrfds")
+texture_click_mask = ExtResource("103_a1ols")
+ignore_texture_size = true
+stretch_mode = 0
+
 [node name="menu music" type="AudioStreamPlayer2D" parent="." unique_id=1081290876]
 stream = ExtResource("12_avv75")
 autoplay = true
@@ -664,3 +682,4 @@ autoplay = true
 [connection signal="pressed" from="level panel/levels/level 17" to="." method="_on_level_17_pressed"]
 [connection signal="pressed" from="level panel/levels/level 18" to="." method="_on_level_18_pressed"]
 [connection signal="pressed" from="level panel/levels/level 19" to="." method="_on_level_19_pressed"]
+[connection signal="pressed" from="level panel/levels/level 20" to="." method="_on_level_20_pressed"]

@@ -115,7 +115,6 @@ offset_bottom = 648.0
 color = Color(0.98039216, 0.3764706, 0, 1)
 
 [node name="CanvasLayer" parent="." unique_id=1030218085 instance=ExtResource("1_ouqlj")]
-visible = false
 
 [node name="left" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="0" unique_id=1388673800]
 position = Vector2(-117, 469)
@@ -124,7 +123,8 @@ position = Vector2(-117, 469)
 position = Vector2(551.99994, 469)
 
 [node name="up" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="2" unique_id=584869261]
-position = Vector2(1176, 391.00003)
+position = Vector2(1176, 455.2033)
+scale = Vector2(0.49509275, 0.6)
 
 [node name="wall 1" type="StaticBody2D" parent="." unique_id=2010309342]
 

@@ -1,5 +1,4 @@
 extends Node2D
-"213f12"
 
 @onready var player: Player = $player
 
