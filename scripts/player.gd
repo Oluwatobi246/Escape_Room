@@ -1,7 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
-const SPEED = 200.0
+const DEFAULT_SPEED: float = 200.0
+var  SPEED: float= DEFAULT_SPEED
 var JUMP_VELOCITY = -290.0
 var fall_gravity_multiplier: float = 1.0 # 1.0 = normal gravity for level 1-7
 
