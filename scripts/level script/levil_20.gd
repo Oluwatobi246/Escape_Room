@@ -3,7 +3,7 @@ extends Node2D
 @onready var player: Player = $player
 
 var gate_count: int = 0
-"9c0008"
+
 func _ready() -> void:
 	$CanvasLayer/MobileButtons/up.visible = false
 	$CanvasLayer/MobileButtons/up.set_process_input(false)

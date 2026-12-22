@@ -37,4 +37,7 @@ func update_level(num: int) -> void:
 	$"level 18".disabled = num < 18
 	$"level 19".disabled = num < 19
 	$"level 20".disabled = num < 20
+	$"level 21".disabled = num < 21
+	$"level 22".disabled = num < 22
+	$"level 23".disabled = num < 23
 """

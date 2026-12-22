@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dglxk5f0a4gmp"
-path="res://.godot/imported/level  20.png-4f4e4fc0bae823812a215f6b1c60f54c.ctex"
+uid="uid://ctck3jg1kddhl"
+path="res://.godot/imported/level 21 locked.png-b7b85ebc7e4a2d6b8b087e5f560b2bff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://level buttons/level  20.png"
-dest_files=["res://.godot/imported/level  20.png-4f4e4fc0bae823812a215f6b1c60f54c.ctex"]
+source_file="res://Lock level/level 21 locked.png"
+dest_files=["res://.godot/imported/level 21 locked.png-b7b85ebc7e4a2d6b8b087e5f560b2bff.ctex"]
 
 [params]
 

@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://biantgu25ipxb"
+path="res://.godot/imported/level 22 bitmap.png-9f55a487d94b14d336c704e975472c76.res"
+
+[deps]
+
+source_file="res://bitmap/level bitmap/level 22 bitmap.png"
+dest_files=["res://.godot/imported/level 22 bitmap.png-9f55a487d94b14d336c704e975472c76.res"]
+
+[params]
+
+create_from=0
+threshold=0.0
