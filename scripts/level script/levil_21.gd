@@ -3,8 +3,11 @@ extends Node2D
 "940a00"
 
 @onready var player: Player = $player
+@onready var saw_5: Area2D = $TRAPS/saw5
 var switch_movenment: bool = false
-var jump_fall = 0.8
+
+var saw_following: bool = false
+var saw_offset_x: float = 0.0
 
 func _ready() -> void:
 	$TRAPS/trap.hide()
@@ -23,6 +26,9 @@ func _ready() -> void:
 	disable_collision($"TRAPS/floor trap/CollisionShape2D")
 	$"TRAPS/floor trap/trap5".set_deferred("monitoring", false)
 
+	saw_5.hide()
+	saw_5.set_deferred("monitoring", false)
+	
 func disable_collision(colliision: CollisionShape2D, choice: bool = true) -> void:
 	if choice == true:
 		colliision.set_deferred("disabled", true)
@@ -154,11 +160,12 @@ func _on_saw_3_body_entered(body: Node2D) -> void:
 	disable_collision($"TRIGGERS/saw 3/CollisionShape2D")
 	disable_collision($"TRIGGERS/saw 4/CollisionShape2D", false)
 	disable_collision($TRIGGERS/trap3/CollisionShape2D, false)
+	disable_collision($TRIGGERS/unlock/CollisionShape2D,false)
 	
 	saw_3 = create_tween()
 	saw_3.tween_property(
 		$TRAPS/saw3, "global_position:x",
-		$"MARKERS/saw 3 trig".global_position.x, 4.0
+		$"MARKERS/saw 3 trig".global_position.x, 6.0
 	)
 
 var saw_4: Tween
@@ -179,13 +186,10 @@ func _on_saw_4_body_entered(body: Node2D) -> void:
 func _on_trap_3_body_entered(body: Node2D) -> void:
 	if not (body.name == "player" or body.is_in_group("player")):
 		return
-	
-	if jump_fall:
-		return
-		
+
 	disable_collision($TRIGGERS/trap3/CollisionShape2D)
 	$"TRIGGERS/button 3".hide()
-	player.fall_gravity_multiplier = 0.8
+	player.fall_gravity_multiplier = 0.7
 	$TRAPS/trap3.show()
 	$TRAPS/trap3.set_deferred("monitoring", true)
 	$"spike sounds".play()
@@ -225,6 +229,7 @@ func _on_button_4_body_entered(body: Node2D) -> void:
 	
 	disable_collision($"TRIGGERS/button 4/CollisionShape2D")
 	$"key sounds".play()
+	$"TRIGGERS/button 4/button on".hide()
 	$"FLOOR/floor 7/small floor 4".hide()
 	disable_collision($"FLOOR/floor 7/CollisionShape2D2")
 	disable_collision($"TRIGGERS/floor trap/CollisionShape2D", false)
@@ -246,14 +251,17 @@ func _on_floor_trap_body_entered(body: Node2D) -> void:
 	$"TRIGGERS/button 5".show()
 	$"TRIGGERS/button 5".set_deferred("monitoring", true)
 	
+	$"TRIGGERS/button 4".hide()
+	
+	$"TRAPS/floor trap".show()
 	disable_collision($"TRAPS/floor trap/CollisionShape2D", false)
 	$"TRAPS/floor trap/trap5".set_deferred("monitoring", true)
 	await get_tree().create_timer(1.0).timeout
 	
 	floor_trap = create_tween()
 	floor_trap.tween_property(
-		$"TRIGGERS/button 5", "global_position:x",
-		$"MARKERS/floor trap".global_position.x, 3.0
+		$"TRAPS/floor trap", "global_position:x",
+		$"MARKERS/floor trap".global_position.x, 11.0
 	)
 
 func _on_button_5_body_entered(body: Node2D) -> void:
@@ -261,6 +269,7 @@ func _on_button_5_body_entered(body: Node2D) -> void:
 		return
 	
 	disable_collision($"TRIGGERS/button 5/CollisionShape2D")
+	$"TRIGGERS/button 5/button on".hide()
 	if floor_trap.is_valid():
 		floor_trap.kill()
 	
@@ -288,3 +297,76 @@ func _on_trap_7_body_entered(body: Node2D) -> void:
 	
 	disable_collision($TRIGGERS/trap7/CollisionShape2D)
 	$TRAPS/trap7.show()
+
+
+func _on_saw_5_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/saw 5/CollisionShape2D")
+	
+	saw_5.show()
+	saw_5.set_deferred("monitoring", true)
+	
+	saw_offset_x = saw_5.global_position.x - player.global_position.x
+	saw_following = true
+	
+func _physics_process(_delta: float) -> void:
+	if saw_following:
+		saw_5.global_position.x = player.global_position.x + saw_offset_x
+
+func _on_end_4_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/end 4/CollisionShape2D")
+	
+	player.SPEED = player.DEFAULT_SPEED
+	player.fall_gravity_multiplier = 1.0
+
+func _on_saw_sp_follow_area_entered(area: Area2D) -> void:
+	if area != saw_5:
+		return
+	
+	saw_following = false
+	disable_collision($"TRIGGERS/saw SP follow/CollisionShape2D")
+	
+	var tween = create_tween()
+	tween.tween_property(
+		$TRAPS/saw5, "global_position:x",
+		$"MARKERS/saw 5 trig".global_position.x, 1.5
+	)
+	
+	disable_collision($"TRIGGERS/saw 6/CollisionShape2D", false)
+
+func _on_small_floor_trig_4_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/small floor trig4/CollisionShape2D")
+	$"FLOOR/floor 8/small floor 5".hide()
+	disable_collision($"FLOOR/floor 8/CollisionShape2D2")
+
+var saw_6: Tween
+func _on_saw_6_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/saw 6/CollisionShape2D")
+	saw_6 = create_tween()
+	saw_6.tween_property(
+		$TRAPS/saw6, "global_position:x",
+		$"MARKERS/saw 6 trig".global_position.x, 2.0
+	)
+	
+	$TRAPS/saw5.set_deferred("monitoring", false)
+
+
+func _on_button_6_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/button 6/CollisionShape2D")
+	$"key sounds".play()
+	disable_collision($"TRIGGERS/small floor trig4/CollisionShape2D", false)
+	$"TRIGGERS/button 6/button on".hide()
