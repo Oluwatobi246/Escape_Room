@@ -9,6 +9,19 @@ var switch_movenment: bool = false
 var saw_following: bool = false
 var saw_offset_x: float = 0.0
 
+var is_stretching: bool = false
+var stretch_speed: float = 250.0
+var extra_height: float = 0.0
+
+var player_col: CollisionShape2D
+var orig_sprite_scale: Vector2
+var orig_sprite_pos: Vector2
+var orig_visible_h: float = 32.0
+var orig_feet_offset: float = 16.0
+var col_scale_y: float = 1.0
+var orig_col_pos: Vector2
+var orig_shape_h: float = 32.0
+
 func _ready() -> void:
 	$TRAPS/trap.hide()
 	$TRAPS/trap2.hide()
@@ -21,13 +34,51 @@ func _ready() -> void:
 	$TRAPS/trap5.hide()
 	$TRAPS/trap6.hide()
 	$TRAPS/trap7.hide()
+	$TRAPS/trap8.hide()
+	$TRAPS/trap9.hide()
+	$TRAPS/trap10.hide()
+	$TRAPS/trap11.hide()
+	$TRAPS/trap12.hide()
 	
+	$"TRIGGERS/button 7".hide()
 	$"TRAPS/floor trap".hide()
 	disable_collision($"TRAPS/floor trap/CollisionShape2D")
 	$"TRAPS/floor trap/trap5".set_deferred("monitoring", false)
 
 	saw_5.hide()
 	saw_5.set_deferred("monitoring", false)
+	
+	# Save normal player size/position and duplicate the shape so respawns start normal
+	player_col = player.get_node("CollisionShape2D")
+	player_col.shape = player_col.shape.duplicate()
+	col_scale_y = maxf(absf(player_col.scale.y), 0.001)
+
+	orig_sprite_scale = player.sprite.scale
+	orig_sprite_pos = player.sprite.position
+	orig_col_pos = player_col.position
+
+	var anim := player.sprite.animation
+	if player.sprite.sprite_frames and player.sprite.sprite_frames.has_animation(anim) and player.sprite.sprite_frames.get_frame_count(anim) > 0:
+		var tex := player.sprite.sprite_frames.get_frame_texture(anim, 0)
+		var full_h: float = tex.get_height()
+		var visible_h: float = full_h
+		var bottom_pad: float = 0.0
+
+		var img := tex.get_image()
+		if img and not img.is_empty():
+			var used: Rect2i = img.get_used_rect()
+			if used.size.y > 0:
+				full_h = float(img.get_height())
+				visible_h = float(used.size.y)
+				bottom_pad = full_h - float(used.end.y)
+
+		orig_visible_h = visible_h * absf(orig_sprite_scale.y)
+		orig_feet_offset = ((full_h * 0.5 - bottom_pad) + player.sprite.offset.y) * absf(orig_sprite_scale.y)
+
+	if player_col.shape is RectangleShape2D:
+		orig_shape_h = player_col.shape.size.y
+	elif player_col.shape is CapsuleShape2D:
+		orig_shape_h = player_col.shape.height
 	
 func disable_collision(colliision: CollisionShape2D, choice: bool = true) -> void:
 	if choice == true:
@@ -314,7 +365,18 @@ func _on_saw_5_body_entered(body: Node2D) -> void:
 func _physics_process(_delta: float) -> void:
 	if saw_following:
 		saw_5.global_position.x = player.global_position.x + saw_offset_x
+	
+	if is_stretching:
+		var scale_y: float = maxf(absf(player.global_scale.y), 0.001)
+		var current_head_top_y: float = player_col.global_position.y - ((orig_shape_h * col_scale_y + extra_height) * 0.5 * scale_y)
+		var stop_y: float = $"MARKERS/height stop".global_position.y
+		var room_left: float = current_head_top_y - stop_y
 
+		if room_left > 0.0:
+			extra_height += minf(stretch_speed * _delta, room_left) / scale_y
+			apply_player_stretch()
+			
+			
 func _on_end_4_body_entered(body: Node2D) -> void:
 	if not (body.name == "player" or body.is_in_group("player")):
 		return
@@ -334,7 +396,7 @@ func _on_saw_sp_follow_area_entered(area: Area2D) -> void:
 	var tween = create_tween()
 	tween.tween_property(
 		$TRAPS/saw5, "global_position:x",
-		$"MARKERS/saw 5 trig".global_position.x, 1.5
+		$"MARKERS/saw 5 trig".global_position.x, 4.0
 	)
 	
 	disable_collision($"TRIGGERS/saw 6/CollisionShape2D", false)
@@ -356,7 +418,7 @@ func _on_saw_6_body_entered(body: Node2D) -> void:
 	saw_6 = create_tween()
 	saw_6.tween_property(
 		$TRAPS/saw6, "global_position:x",
-		$"MARKERS/saw 6 trig".global_position.x, 2.0
+		$"MARKERS/saw 6 trig".global_position.x, 4.0
 	)
 	
 	$TRAPS/saw5.set_deferred("monitoring", false)
@@ -370,3 +432,83 @@ func _on_button_6_body_entered(body: Node2D) -> void:
 	$"key sounds".play()
 	disable_collision($"TRIGGERS/small floor trig4/CollisionShape2D", false)
 	$"TRIGGERS/button 6/button on".hide()
+	
+	if saw_6.is_valid():
+		saw_6.kill()
+	
+	if is_instance_valid($TRAPS/saw6):
+		$TRAPS/saw6.queue_free()
+	
+	disable_collision($"TRIGGERS/saw 7/CollisionShape2D", false)
+
+
+func _on_saw_7_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/saw 7/CollisionShape2D")
+	
+	player.SPEED = 60
+	
+	var tween = create_tween()
+	tween.tween_property(
+		$TRAPS/saw7, "global_position:x",
+		$"MARKERS/saw 7 trig".global_position.x, 6.8
+	)
+
+func _on_final_trigger_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/final trigger/CollisionShape2D")
+	$TRAPS/trap8.show()
+	$TRAPS/trap9.show()
+	$TRAPS/trap10.show()
+	$TRAPS/trap11.show()
+	$TRAPS/trap12.show()
+
+
+func _on_height_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/height trig/CollisionShape2D")
+	$"TRIGGERS/button 7".show()
+	extra_height = 0.0
+	is_stretching = true
+
+func apply_player_stretch() -> void:
+	var stretch_ratio: float = (orig_visible_h + extra_height) / orig_visible_h
+	player.sprite.scale.y = orig_sprite_scale.y * stretch_ratio
+	player.sprite.position.y = orig_sprite_pos.y - (orig_feet_offset * (stretch_ratio - 1.0))
+
+	var new_shape_h: float = orig_shape_h + (extra_height / col_scale_y)
+	if player_col.shape is RectangleShape2D:
+		player_col.shape.size.y = new_shape_h
+	elif player_col.shape is CapsuleShape2D:
+		player_col.shape.height = new_shape_h
+
+	player_col.position.y = orig_col_pos.y - (extra_height * 0.5)
+	
+func reset_player_stretch() -> void:
+	is_stretching = false
+	extra_height = 0.0
+	player.sprite.scale = orig_sprite_scale
+	player.sprite.position = orig_sprite_pos
+	player_col.position = orig_col_pos
+
+	if player_col.shape is RectangleShape2D:
+		player_col.shape.size.y = orig_shape_h
+	elif player_col.shape is CapsuleShape2D:
+		player_col.shape.height = orig_shape_h
+
+
+func _on_button_7_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+
+	disable_collision($"TRIGGERS/button 7/CollisionShape2D", true)
+	$"key sounds".play()
+	$"TRIGGERS/button 7/button off".show()
+	$"TRIGGERS/button 7/button on".hide()
+	reset_player_stretch()

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://rd1p1n1vhmn1" path="res://scripts/level script/levil_21.gd" id="1_823np"]
 [ext_resource type="PackedScene" uid="uid://c1bjokt75p354" path="res://scene/canvas_layer.tscn" id="1_n1w3e"]
 [ext_resource type="PackedScene" uid="uid://7vsx7vur82p0" path="res://scene/player.tscn" id="2_fac7j"]
+[ext_resource type="PackedScene" uid="uid://d23ux3gt3doyu" path="res://scene/door.tscn" id="2_phujo"]
 [ext_resource type="PackedScene" uid="uid://glrah25e5h8b" path="res://scene/saw.tscn" id="4_oasdv"]
 [ext_resource type="PackedScene" uid="uid://lm416vwudepn" path="res://scene/trap.tscn" id="5_nyuis"]
 [ext_resource type="Texture2D" uid="uid://o1iift0urh25" path="res://assets/pixel_key_button.png" id="5_rpqsq"]
@@ -67,6 +68,12 @@ size = Vector2(20, 66)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hthss"]
 size = Vector2(17, 63)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fb1to"]
+size = Vector2(6, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urynm"]
+size = Vector2(8, 46)
+
 [node name="levil_21" type="Node2D" unique_id=391935169]
 script = ExtResource("1_823np")
 
@@ -75,14 +82,18 @@ offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.7327897, 0.63191354, 0.049677245, 1)
 
+[node name="door" parent="." unique_id=1223076365 instance=ExtResource("2_phujo")]
+position = Vector2(1126, 529)
+collision_layer = 4
+collision_mask = 2
+
 [node name="player" parent="." unique_id=1144730333 instance=ExtResource("2_fac7j")]
-position = Vector2(783, 461)
+position = Vector2(840.00006, 537)
 scale = Vector2(0.6, 0.6)
 collision_layer = 2
 collision_mask = 13
 
 [node name="CanvasLayer" parent="." unique_id=1030218085 instance=ExtResource("1_n1w3e")]
-visible = false
 
 [node name="left" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="0" unique_id=1388673800]
 position = Vector2(-61, 502.99997)
@@ -306,7 +317,6 @@ position = Vector2(840, 461)
 scale = Vector2(4.5, 4.5)
 collision_layer = 4
 collision_mask = 2
-monitoring = false
 
 [node name="saw7" parent="TRAPS" unique_id=576432353 instance=ExtResource("4_oasdv")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
@@ -314,7 +324,6 @@ position = Vector2(36, 461)
 scale = Vector2(4.5, 4.5)
 collision_layer = 4
 collision_mask = 2
-monitoring = false
 
 [node name="trap" parent="TRAPS" unique_id=598011232 instance=ExtResource("5_nyuis")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
@@ -363,6 +372,47 @@ monitoring = false
 [node name="trap7" parent="TRAPS" unique_id=936074622 instance=ExtResource("5_nyuis")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
 position = Vector2(196, 385.99997)
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+
+[node name="trap8" parent="TRAPS" unique_id=1319279720 instance=ExtResource("5_nyuis")]
+modulate = Color(0.5803922, 0.039215688, 0, 1)
+position = Vector2(894, 10.000001)
+rotation = -3.1415927
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
+[node name="trap9" parent="TRAPS" unique_id=667440466 instance=ExtResource("5_nyuis")]
+modulate = Color(0.5803922, 0.039215688, 0, 1)
+position = Vector2(933, 10)
+rotation = -3.1415927
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
+[node name="trap10" parent="TRAPS" unique_id=1161006642 instance=ExtResource("5_nyuis")]
+modulate = Color(0.5803922, 0.039215688, 0, 1)
+position = Vector2(972.99994, 10)
+rotation = -3.1415927
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
+[node name="trap11" parent="TRAPS" unique_id=448059078 instance=ExtResource("5_nyuis")]
+modulate = Color(0.5803922, 0.039215688, 0, 1)
+position = Vector2(1013, 10.000001)
+rotation = -3.1415927
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
+[node name="trap12" parent="TRAPS" unique_id=1361253065 instance=ExtResource("5_nyuis")]
+modulate = Color(0.5803922, 0.039215688, 0, 1)
+position = Vector2(981, 548.00006)
+rotation = -6.2831855
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -530,6 +580,29 @@ texture = ExtResource("6_nyuis")
 position = Vector2(298, 66)
 shape = SubResource("RectangleShape2D_tsv68")
 
+[node name="button 7" type="Area2D" parent="TRIGGERS" unique_id=1031514465]
+position = Vector2(1369, 315)
+rotation = 3.1415927
+collision_layer = 8
+collision_mask = 2
+
+[node name="button on" type="Sprite2D" parent="TRIGGERS/button 7" unique_id=2094344040]
+modulate = Color(0.5803922, 0.039215688, 0, 1)
+position = Vector2(297.84988, 66.196045)
+rotation = -3.1415925
+scale = Vector2(1.1321313, 1.2951528)
+texture = ExtResource("5_rpqsq")
+
+[node name="button off" type="Sprite2D" parent="TRIGGERS/button 7" unique_id=535487163]
+modulate = Color(0.5803922, 0.039215688, 0, 1)
+position = Vector2(298.00003, 70.00001)
+scale = Vector2(1.1321313, 1.2951528)
+texture = ExtResource("6_nyuis")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/button 7" unique_id=2038648783]
+position = Vector2(298, 66)
+shape = SubResource("RectangleShape2D_tsv68")
+
 [node name="small floor trig" type="Area2D" parent="TRIGGERS" unique_id=745710224]
 position = Vector2(647, 66)
 collision_layer = 8
@@ -596,6 +669,15 @@ collision_mask = 2
 position = Vector2(12, -6)
 shape = SubResource("RectangleShape2D_dcmsc")
 
+[node name="end 5" type="Area2D" parent="TRIGGERS" unique_id=1406163001]
+position = Vector2(770, 527)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/end 5" unique_id=856573288]
+position = Vector2(12, -6)
+shape = SubResource("RectangleShape2D_dcmsc")
+
 [node name="phase 2" type="Area2D" parent="TRIGGERS" unique_id=169670057]
 position = Vector2(723, 121)
 collision_layer = 8
@@ -653,13 +735,23 @@ collision_mask = 4
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_iw1l3")
 
+[node name="saw 7" type="Area2D" parent="TRIGGERS" unique_id=940973047]
+position = Vector2(454, 458)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/saw 7" unique_id=954120283]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_iw1l3")
+disabled = true
+
 [node name="saw 6" type="Area2D" parent="TRIGGERS" unique_id=1839099010]
 position = Vector2(500, 458)
 collision_layer = 8
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/saw 6" unique_id=1572240522]
-position = Vector2(0, 2.5)
+position = Vector2(63, 2.5)
 shape = SubResource("RectangleShape2D_iw1l3")
 disabled = true
 
@@ -751,6 +843,24 @@ position = Vector2(-1.5, -21.5)
 shape = SubResource("RectangleShape2D_hthss")
 disabled = true
 
+[node name="final trigger" type="Area2D" parent="TRIGGERS" unique_id=593817413]
+position = Vector2(811, 527)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/final trigger" unique_id=1530648117]
+position = Vector2(-5, 11)
+shape = SubResource("RectangleShape2D_fb1to")
+
+[node name="height trig" type="Area2D" parent="TRIGGERS" unique_id=14243556]
+position = Vector2(900, 537)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/height trig" unique_id=127224832]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_urynm")
+
 [node name="MARKERS" type="Node" parent="." unique_id=1620554506]
 
 [node name="saw 1 trig" type="Marker2D" parent="MARKERS" unique_id=299998049]
@@ -777,6 +887,9 @@ position = Vector2(840, 461)
 [node name="floor trap" type="Marker2D" parent="MARKERS" unique_id=392874904]
 position = Vector2(36, 357)
 
+[node name="height stop" type="Marker2D" parent="MARKERS" unique_id=981724678]
+position = Vector2(948, -12)
+
 [node name="key sounds" type="AudioStreamPlayer2D" parent="." unique_id=1446867702]
 position = Vector2(770, 54)
 stream = ExtResource("7_rpqsq")
@@ -794,6 +907,7 @@ pitch_scale = 6.0
 [connection signal="body_entered" from="TRIGGERS/button 4" to="." method="_on_button_4_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/button 5" to="." method="_on_button_5_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/button 6" to="." method="_on_button_6_body_entered"]
+[connection signal="body_entered" from="TRIGGERS/button 7" to="." method="_on_button_7_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/small floor trig" to="." method="_on_small_floor_trig_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/small floor trig2" to="." method="_on_small_floor_trig_2_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/small floor trig4" to="." method="_on_small_floor_trig_4_body_entered"]
@@ -801,12 +915,14 @@ pitch_scale = 6.0
 [connection signal="body_entered" from="TRIGGERS/end 2" to="." method="_on_end_1_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/end 3" to="." method="_on_end_1_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/end 4" to="." method="_on_end_4_body_entered"]
+[connection signal="body_entered" from="TRIGGERS/end 5" to="." method="_on_end_4_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/phase 2" to="." method="_on_phase_2_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/saw 2" to="." method="_on_saw_2_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/saw 3" to="." method="_on_saw_3_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/saw 4" to="." method="_on_saw_4_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/saw 5" to="." method="_on_saw_5_body_entered"]
 [connection signal="area_entered" from="TRIGGERS/saw SP follow" to="." method="_on_saw_sp_follow_area_entered"]
+[connection signal="body_entered" from="TRIGGERS/saw 7" to="." method="_on_saw_7_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/saw 6" to="." method="_on_saw_6_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/trap" to="." method="_on_trap_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/trap2" to="." method="_on_trap_2_body_entered"]
@@ -817,6 +933,8 @@ pitch_scale = 6.0
 [connection signal="body_entered" from="TRIGGERS/trap7" to="." method="_on_trap_7_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/floor trap" to="." method="_on_floor_trap_body_entered"]
 [connection signal="body_entered" from="TRIGGERS/unlock" to="." method="_on_unlock_body_entered"]
+[connection signal="body_entered" from="TRIGGERS/final trigger" to="." method="_on_final_trigger_body_entered"]
+[connection signal="body_entered" from="TRIGGERS/height trig" to="." method="_on_height_trig_body_entered"]
 
 [editable path="player"]
 [editable path="CanvasLayer"]
