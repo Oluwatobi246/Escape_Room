@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://xxv65aj26qyo"]
+
+[ext_resource type="Script" uid="uid://b6o34dymc4der" path="res://scripts/level script/levil_22.gd" id="1_wcdkl"]
+[ext_resource type="PackedScene" uid="uid://7vsx7vur82p0" path="res://scene/player.tscn" id="2_4ho5r"]
+[ext_resource type="PackedScene" uid="uid://c1bjokt75p354" path="res://scene/canvas_layer.tscn" id="2_467m8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_153h7"]
+size = Vector2(75, 455)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2e784"]
+size = Vector2(1, 129)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1wwf"]
+size = Vector2(755, 97)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0henf"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmsc"]
+size = Vector2(70, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ou0g"]
+size = Vector2(1152, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0qnxq"]
+size = Vector2(1012, 0)
+
+[node name="levil_22" type="Node2D" unique_id=1461944932]
+script = ExtResource("1_wcdkl")
+
+[node name="CanvasLayer" parent="." unique_id=1030218085 instance=ExtResource("2_467m8")]
+visible = false
+
+[node name="left" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="0" unique_id=1388673800]
+position = Vector2(-69.99999, 475.99997)
+
+[node name="right" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="1" unique_id=1738402819]
+position = Vector2(611, 476.00003)
+
+[node name="up" parent="CanvasLayer/MobileButtons" parent_id_path=PackedInt32Array(1030218085, 706401408) index="2" unique_id=584869261]
+position = Vector2(1170, 400.00003)
+
+[node name="Background" type="ColorRect" parent="." unique_id=1789374890]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.30847317, 0.49211055, 0.914182, 1)
+
+[node name="player" parent="." unique_id=1144730333 instance=ExtResource("2_4ho5r")]
+position = Vector2(870.00006, 170)
+scale = Vector2(0.7, 0.7)
+collision_layer = 2
+collision_mask = 13
+
+[node name="PHASE 1" type="Node2D" parent="." unique_id=446070201]
+
+[node name="FLOOR" type="Node2D" parent="PHASE 1" unique_id=840123264]
+
+[node name="floor 1" type="StaticBody2D" parent="PHASE 1/FLOOR" unique_id=1118161821]
+position = Vector2(790, 271)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/FLOOR/floor 1" unique_id=1152649817]
+offset_left = 35.0
+offset_top = -78.0
+offset_right = 110.0
+offset_bottom = 377.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/FLOOR/floor 1" unique_id=2115848276]
+position = Vector2(72.5, 149.5)
+shape = SubResource("RectangleShape2D_153h7")
+
+[node name="floor 2" type="StaticBody2D" parent="PHASE 1/FLOOR" unique_id=577421122]
+position = Vector2(972, 271)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/FLOOR/floor 2" unique_id=479356849]
+offset_left = 35.0
+offset_top = -78.0
+offset_right = 110.0
+offset_bottom = 377.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/FLOOR/floor 2" unique_id=285102483]
+position = Vector2(72.5, 149.5)
+shape = SubResource("RectangleShape2D_153h7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PHASE 1/FLOOR/floor 2" unique_id=2091255539]
+position = Vector2(34.5, -142.5)
+shape = SubResource("RectangleShape2D_2e784")
+
+[node name="floor 3" type="StaticBody2D" parent="PHASE 1/FLOOR" unique_id=1489899943]
+position = Vector2(70, 608)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/FLOOR/floor 3" unique_id=996920315]
+offset_top = -57.0
+offset_right = 755.0
+offset_bottom = 40.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/FLOOR/floor 3" unique_id=669374876]
+position = Vector2(377.5, -8.5)
+shape = SubResource("RectangleShape2D_w1wwf")
+
+[node name="floor 4" type="StaticBody2D" parent="PHASE 1/FLOOR" unique_id=1315031299]
+position = Vector2(722, 233)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/FLOOR/floor 4" unique_id=991707963]
+offset_left = -24.0
+offset_right = 16.0
+offset_bottom = 40.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/FLOOR/floor 4" unique_id=78724255]
+position = Vector2(-4, 20)
+shape = SubResource("RectangleShape2D_0henf")
+
+[node name="TRIGGERS" type="Node" parent="PHASE 1" unique_id=1022912846]
+
+[node name="TRAPS" type="Node" parent="PHASE 1" unique_id=1327180187]
+
+[node name="ANIMATED FLOOR" type="Node" parent="PHASE 1" unique_id=1338597301]
+
+[node name="MARKERS" type="Node" parent="PHASE 1" unique_id=248576996]
+
+[node name="left wall" type="StaticBody2D" parent="." unique_id=1349180225]
+
+[node name="ColorRect" type="ColorRect" parent="left wall" unique_id=2141220546]
+offset_right = 70.0
+offset_bottom = 648.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left wall" unique_id=1758949367]
+position = Vector2(35, 324)
+shape = SubResource("RectangleShape2D_dcmsc")
+
+[node name="right wall" type="StaticBody2D" parent="." unique_id=687994052]
+
+[node name="ColorRect" type="ColorRect" parent="right wall" unique_id=959531035]
+offset_left = 1082.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right wall" unique_id=2054679179]
+position = Vector2(1117, 324)
+shape = SubResource("RectangleShape2D_dcmsc")
+
+[node name="up wall" type="StaticBody2D" parent="." unique_id=1045007364]
+
+[node name="ColorRect" type="ColorRect" parent="up wall" unique_id=928876770]
+offset_right = 1152.0
+offset_bottom = 64.0
+color = Color(0.19007072, 0.2455189, 0.7082191, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="up wall" unique_id=392885432]
+position = Vector2(576, 32)
+shape = SubResource("RectangleShape2D_1ou0g")
+
+[node name="death" type="Area2D" parent="." unique_id=1297341236]
+position = Vector2(80, 638)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="death" unique_id=1754748355]
+position = Vector2(496, 10)
+shape = SubResource("RectangleShape2D_0qnxq")
+
+[connection signal="body_entered" from="death" to="." method="_on_death_body_entered"]
+
+[editable path="CanvasLayer"]

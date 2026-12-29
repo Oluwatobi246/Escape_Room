@@ -1,7 +1,5 @@
 extends Node2D
 
-"940a00"
-
 @onready var player: Player = $player
 @onready var saw_5: Area2D = $TRAPS/saw5
 var switch_movenment: bool = false

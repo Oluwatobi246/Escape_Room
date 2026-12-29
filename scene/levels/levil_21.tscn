@@ -88,7 +88,7 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="player" parent="." unique_id=1144730333 instance=ExtResource("2_fac7j")]
-position = Vector2(840.00006, 537)
+position = Vector2(581, 54.000004)
 scale = Vector2(0.6, 0.6)
 collision_layer = 2
 collision_mask = 13
@@ -272,7 +272,7 @@ color = Color(0.5803922, 0.039215688, 0, 1)
 position = Vector2(59, -80.5)
 shape = SubResource("RectangleShape2D_ho1lq")
 
-[node name="TRAPS" type="Node" parent="." unique_id=1309509960]
+[node name="TRAPS" type="Node2D" parent="." unique_id=658645648]
 
 [node name="saw" parent="TRAPS" unique_id=390407809 instance=ExtResource("4_oasdv")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
@@ -380,7 +380,7 @@ monitoring = false
 [node name="trap8" parent="TRAPS" unique_id=1319279720 instance=ExtResource("5_nyuis")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
 position = Vector2(894, 10.000001)
-rotation = -3.1415927
+rotation = 3.1415925
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -388,7 +388,7 @@ collision_mask = 2
 [node name="trap9" parent="TRAPS" unique_id=667440466 instance=ExtResource("5_nyuis")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
 position = Vector2(933, 10)
-rotation = -3.1415927
+rotation = 3.1415925
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -396,7 +396,7 @@ collision_mask = 2
 [node name="trap10" parent="TRAPS" unique_id=1161006642 instance=ExtResource("5_nyuis")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
 position = Vector2(972.99994, 10)
-rotation = -3.1415927
+rotation = 3.1415925
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -404,7 +404,7 @@ collision_mask = 2
 [node name="trap11" parent="TRAPS" unique_id=448059078 instance=ExtResource("5_nyuis")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
 position = Vector2(1013, 10.000001)
-rotation = -3.1415927
+rotation = 3.1415925
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -412,7 +412,6 @@ collision_mask = 2
 [node name="trap12" parent="TRAPS" unique_id=1361253065 instance=ExtResource("5_nyuis")]
 modulate = Color(0.5803922, 0.039215688, 0, 1)
 position = Vector2(981, 548.00006)
-rotation = -6.2831855
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
