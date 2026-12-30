@@ -24,7 +24,8 @@ func _ready() -> void:
 	$"PHASE 1/TRIGGERS/anime 4 trig/CollisionShape2D".set_deferred("disabled", true)
 	$"PHASE 1/TRIGGERS/anime 5 trig/CollisionShape2D".set_deferred("disabled", true)
 	$"PHASE 1/TRIGGERS/anime 6 trig/CollisionShape2D".set_deferred("disabled", true)
-	
+	$"PHASE 1/TRIGGERS/anime 7 trig/CollisionShape2D".set_deferred("disabled", true)
+	$"PHASE 1/TRIGGERS/anime 8 trig/CollisionShape2D".set_deferred("disabled", true)
 	
 	traps.hide()
 	for trap in traps.get_children():
@@ -57,10 +58,10 @@ func tween_bodies_y(body, destination: Marker2D, speed: float) -> Tween:
 	)
 	return tween
 	
-func tween_bodies_x(body, destination: Marker2D, speed: float) -> Tween:
+func tween_bodies_x(block, destination: Marker2D, speed: float) -> Tween:
 	var tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(
-		body, "global_position:x",
+		block, "global_position:x",
 		destination.global_position.x, speed
 	)
 	return tween
@@ -88,6 +89,8 @@ func _on_floor_3_trig_body_entered(body: Node2D) -> void:
 	if not (body.name == "player" or body.is_in_group("player")):
 		return
 	
+	disable_collision($"PHASE 1/TRIGGERS/floor 3 trig/CollisionShape2D")
+	
 	$"PHASE 1/FLOOR/floor 3".show()
 	$"PHASE 1/FLOOR/floor 3".get_node("CollisionShape2D").set_deferred("disabled", false)
 	
@@ -95,7 +98,9 @@ func _on_floor_3_trig_body_entered(body: Node2D) -> void:
 	$"PHASE 1/ANIMATED FLOOR/anime 2".get_node("CollisionShape2D").set_deferred("disabled", false)
 	
 	$"PHASE 1/FLOOR/floor 4".hide()
-	$"PHASE 1/FLOOR/floor 4".get_node("CollisionShape2D").set_deferred("disabled", true)
+	for i in $"PHASE 1/FLOOR/floor 4".get_children():
+		if i is CollisionShape2D:
+			i.set_deferred("disabled", true)
 	
 	$"PHASE 1/TRIGGERS/trap set up".set_deferred("monitoring", true)
 	
@@ -139,7 +144,7 @@ func _on_anime_2_fast_body_entered(body: Node2D) -> void:
 	$"spike sound".play()
 	tween_bodies_y(
 		$"PHASE 1/ANIMATED FLOOR/anime 2",
-		$"PHASE 1/MARKERS/anime 2", 3.5
+		$"PHASE 1/MARKERS/anime 2", 4.5
 	)
 	
 	$"PHASE 1/FLOOR/floor 3".hide()
@@ -147,7 +152,63 @@ func _on_anime_2_fast_body_entered(body: Node2D) -> void:
 	traps.hide()
 	for trap in traps.get_children():
 		if trap is Area2D:
-			trap.hide()
 			trap.set_deferred("monitoring", false)
 
 	
+func _on_anime_3_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"PHASE 1/TRIGGERS/anime 3 trig/CollisionShape2D")
+	$"PHASE 1/TRIGGERS/anime 4 trig/CollisionShape2D".set_deferred("disabled", false)
+	
+	var tween = tween_bodies_x(
+		$"PHASE 1/ANIMATED FLOOR/anime 3",
+		$"PHASE 1/MARKERS/anime 3", 7.5
+	)
+	
+	await tween.finished
+	$"PHASE 1/ANIMATED FLOOR/anime 3".queue_free()
+	$"PHASE 1/ANIMATED FLOOR/anime 3 cover".hide()
+	
+
+func _on_anime_4_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"PHASE 1/TRIGGERS/anime 4 trig/CollisionShape2D")
+	disable_collision($"PHASE 1/TRIGGERS/anime 5 trig/CollisionShape2D", false)
+	
+	tween_bodies_y(
+		$"PHASE 1/ANIMATED FLOOR/anime 4",
+		$"PHASE 1/MARKERS/anime 4", 4.5
+	)
+
+func _on_anime_5_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"PHASE 1/TRIGGERS/anime 5 trig/CollisionShape2D")
+	$"PHASE 1/ANIMATED FLOOR/anime 5".show()
+	$"PHASE 1/ANIMATED FLOOR/anime 5/CollisionShape2D".set_deferred("disabled", false)
+	$"PHASE 1/TRIGGERS/anime 6 trig/CollisionShape2D".set_deferred("disabled", false)
+	$"PHASE 1/ANIMATED FLOOR/anime 5 cover".show()
+	
+	tween_bodies_x(
+		$"PHASE 1/ANIMATED FLOOR/anime 5",
+		$"PHASE 1/MARKERS/anime 5", 7.5
+	)
+
+	await get_tree().create_timer(1.0, false).timeout
+	$"PHASE 1/ANIMATED FLOOR/anime 5 cover".show()
+
+func _on_anime_6_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"PHASE 1/TRIGGERS/anime 6 trig/CollisionShape2D")
+	
+	tween_bodies_y(
+		$"PHASE 1/ANIMATED FLOOR/anime 6",
+		$"PHASE 1/MARKERS/anime 6", 5.5
+	)
