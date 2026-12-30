@@ -36,6 +36,12 @@ size = Vector2(80, 21)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uv6xd"]
 size = Vector2(5, 111)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rip1k"]
+size = Vector2(124, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iw1l3"]
+size = Vector2(20, 94)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmsc"]
 size = Vector2(70, 648)
 
@@ -178,7 +184,7 @@ offset_bottom = 506.0
 color = Color(0.30980393, 0.49019608, 0.9137255, 1)
 
 [node name="anime 2" type="AnimatableBody2D" parent="PHASE 1/ANIMATED FLOOR" unique_id=1112368816]
-position = Vector2(91, 550)
+position = Vector2(91, 532)
 
 [node name="ColorRect" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR/anime 2" unique_id=1139542648]
 offset_top = -1.0
@@ -191,12 +197,75 @@ position = Vector2(64, 19)
 shape = SubResource("RectangleShape2D_tsv68")
 
 [node name="anime 2 fast" type="Area2D" parent="PHASE 1/ANIMATED FLOOR/anime 2" unique_id=133382733]
+position = Vector2(0, 1)
 collision_layer = 8
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/ANIMATED FLOOR/anime 2/anime 2 fast" unique_id=1555004215]
 position = Vector2(64, -1)
 shape = SubResource("RectangleShape2D_p06v0")
+
+[node name="anime 3" type="AnimatableBody2D" parent="PHASE 1/ANIMATED FLOOR" unique_id=371344659]
+position = Vector2(-58, 273)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR/anime 3" unique_id=801134224]
+offset_right = 128.0
+offset_bottom = 40.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/ANIMATED FLOOR/anime 3" unique_id=1341250262]
+position = Vector2(64, 20)
+shape = SubResource("RectangleShape2D_iiuq5")
+
+[node name="anime 3 cover" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR" unique_id=84270991]
+offset_left = 900.0
+offset_top = 273.0
+offset_right = 953.0
+offset_bottom = 313.0
+color = Color(0.30980393, 0.49019608, 0.9137255, 1)
+
+[node name="anime 4" type="AnimatableBody2D" parent="PHASE 1/ANIMATED FLOOR" unique_id=97152923]
+position = Vector2(448, 648)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR/anime 4" unique_id=925269345]
+offset_right = 128.0
+offset_bottom = 40.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/ANIMATED FLOOR/anime 4" unique_id=1642125067]
+position = Vector2(64, 20)
+shape = SubResource("RectangleShape2D_iiuq5")
+
+[node name="anime 5" type="AnimatableBody2D" parent="PHASE 1/ANIMATED FLOOR" unique_id=1001174835]
+position = Vector2(825, 364)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR/anime 5" unique_id=146931156]
+offset_right = 128.0
+offset_bottom = 40.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/ANIMATED FLOOR/anime 5" unique_id=1374990985]
+position = Vector2(64, 20)
+shape = SubResource("RectangleShape2D_iiuq5")
+
+[node name="anime 5 cover" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR" unique_id=1487926571]
+offset_left = 900.0
+offset_top = 364.0
+offset_right = 953.0
+offset_bottom = 404.0
+color = Color(0.30980393, 0.49019608, 0.9137255, 1)
+
+[node name="anime 6" type="AnimatableBody2D" parent="PHASE 1/ANIMATED FLOOR" unique_id=554853214]
+position = Vector2(206, 648)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR/anime 6" unique_id=1045190724]
+offset_right = 128.0
+offset_bottom = 40.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/ANIMATED FLOOR/anime 6" unique_id=834760705]
+position = Vector2(64, 20)
+shape = SubResource("RectangleShape2D_iiuq5")
 
 [node name="TRIGGERS" type="Node" parent="PHASE 1" unique_id=1022912846]
 
@@ -225,6 +294,42 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/trap set up" unique_id=1370872593]
 position = Vector2(-0.5, -45.5)
 shape = SubResource("RectangleShape2D_uv6xd")
+
+[node name="anime 3 trig" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=547683342]
+position = Vector2(106, 233)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/anime 3 trig" unique_id=1877424021]
+position = Vector2(52, -2.5)
+shape = SubResource("RectangleShape2D_rip1k")
+
+[node name="anime 4 trig" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=1653847217]
+position = Vector2(451, 259)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/anime 4 trig" unique_id=1791049037]
+position = Vector2(7, -27)
+shape = SubResource("RectangleShape2D_iw1l3")
+
+[node name="anime 5 trig" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=38393]
+position = Vector2(642, 253)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/anime 5 trig" unique_id=1788900288]
+position = Vector2(7, -27)
+shape = SubResource("RectangleShape2D_iw1l3")
+
+[node name="anime 6 trig" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=660857947]
+position = Vector2(419, 344)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/anime 6 trig" unique_id=1721239110]
+position = Vector2(7, -27)
+shape = SubResource("RectangleShape2D_iw1l3")
 
 [node name="TRAPS" type="Node2D" parent="PHASE 1" unique_id=1485509127]
 
@@ -350,6 +455,18 @@ position = Vector2(320, 466)
 [node name="anime 2" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1598107890]
 position = Vector2(91, 32)
 
+[node name="anime 3" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1733424522]
+position = Vector2(825, 279)
+
+[node name="anime 4" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=576604859]
+position = Vector2(448, 32)
+
+[node name="anime 5" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1958901206]
+position = Vector2(-58, 364)
+
+[node name="anime 6" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1732873658]
+position = Vector2(206, 32)
+
 [node name="left wall" type="StaticBody2D" parent="." unique_id=1349180225]
 
 [node name="ColorRect" type="ColorRect" parent="left wall" unique_id=2141220546]
@@ -393,6 +510,15 @@ collision_mask = 2
 position = Vector2(496, 10)
 shape = SubResource("RectangleShape2D_0qnxq")
 
+[node name="death2" type="Area2D" parent="." unique_id=1115767596]
+position = Vector2(80, 54)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="death2" unique_id=603933965]
+position = Vector2(496, 10)
+shape = SubResource("RectangleShape2D_0qnxq")
+
 [node name="spike sound repeat" type="AudioStreamPlayer2D" parent="." unique_id=2120891175]
 stream = ExtResource("5_qe0si")
 volume_db = 24.0
@@ -403,9 +529,11 @@ stream = ExtResource("6_vl1pk")
 volume_db = 24.0
 pitch_scale = 5.0
 
+[connection signal="body_entered" from="PHASE 1/ANIMATED FLOOR/anime 2/anime 2 fast" to="." method="_on_anime_2_fast_body_entered"]
 [connection signal="body_entered" from="PHASE 1/TRIGGERS/anime 1 trig" to="." method="_on_anime_1_trig_body_entered"]
 [connection signal="body_entered" from="PHASE 1/TRIGGERS/floor 3 trig" to="." method="_on_floor_3_trig_body_entered"]
 [connection signal="body_entered" from="PHASE 1/TRIGGERS/trap set up" to="." method="_on_trap_set_up_body_entered"]
 [connection signal="body_entered" from="death" to="." method="_on_death_body_entered"]
+[connection signal="body_entered" from="death2" to="." method="_on_death_body_entered"]
 
 [editable path="CanvasLayer"]
