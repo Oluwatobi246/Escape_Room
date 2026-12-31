@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://b54i66lruxuv6"]
 
+[ext_resource type="Script" uid="uid://1kopmmtaannw" path="res://scripts/level script/levil_23.gd" id="1_mhdbm"]
 [ext_resource type="PackedScene" uid="uid://c1bjokt75p354" path="res://scene/canvas_layer.tscn" id="1_uac2l"]
 [ext_resource type="PackedScene" uid="uid://d23ux3gt3doyu" path="res://scene/door.tscn" id="2_5hb3r"]
 [ext_resource type="PackedScene" uid="uid://7vsx7vur82p0" path="res://scene/player.tscn" id="3_ucj4c"]
 [ext_resource type="PackedScene" uid="uid://lm416vwudepn" path="res://scene/trap.tscn" id="4_ucj4c"]
+[ext_resource type="PackedScene" uid="uid://glrah25e5h8b" path="res://scene/saw.tscn" id="6_78s5j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmsc"]
 size = Vector2(1022, 115.5)
@@ -20,7 +22,14 @@ size = Vector2(812, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0henf"]
 size = Vector2(40, 272)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iiuq5"]
+size = Vector2(10, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjc3f"]
+size = Vector2(51, 17)
+
 [node name="levil_23" type="Node2D" unique_id=1537357889]
+script = ExtResource("1_mhdbm")
 
 [node name="CanvasLayer" parent="." unique_id=1030218085 instance=ExtResource("1_uac2l")]
 visible = false
@@ -40,10 +49,11 @@ offset_bottom = 648.0
 color = Color(0.30847317, 0.49211055, 0.914182, 1)
 
 [node name="door" parent="." unique_id=1223076365 instance=ExtResource("2_5hb3r")]
-position = Vector2(165, -33)
+position = Vector2(162.00002, 246.99997)
+scale = Vector2(0.9, 0.9)
 
 [node name="player" parent="." unique_id=1144730333 instance=ExtResource("3_ucj4c")]
-position = Vector2(166.00002, 103)
+position = Vector2(166, 112)
 scale = Vector2(0.7, 0.7)
 collision_layer = 2
 collision_mask = 13
@@ -110,12 +120,25 @@ color = Color(0.1882353, 0.24705882, 0.70980394, 1)
 position = Vector2(792, 176)
 shape = SubResource("RectangleShape2D_0henf")
 
+[node name="ColorRect3" type="ColorRect" parent="FLOOR/flooe 2" unique_id=1837883928]
+offset_left = 100.0
+offset_top = 276.0
+offset_right = 772.0
+offset_bottom = 312.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="FLOOR/flooe 2" unique_id=648486911]
+offset_top = 139.0
+offset_right = 672.0
+offset_bottom = 175.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
 [node name="TRAPS" type="Node" parent="." unique_id=1575332210]
 
 [node name="trap" parent="TRAPS" unique_id=598011232 instance=ExtResource("4_ucj4c")]
 modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
 position = Vector2(958, 154)
-rotation = -4.712389
+rotation = 1.5707964
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -127,11 +150,12 @@ rotation = -1.5707964
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
+monitoring = false
 
 [node name="trap3" parent="TRAPS" unique_id=1743681398 instance=ExtResource("4_ucj4c")]
 modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
 position = Vector2(958, 328)
-rotation = -4.712389
+rotation = 1.5707964
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -139,7 +163,7 @@ collision_mask = 2
 [node name="trap4" parent="TRAPS" unique_id=562644273 instance=ExtResource("4_ucj4c")]
 modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
 position = Vector2(1005, 414)
-rotation = -7.853982
+rotation = -1.5707966
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
@@ -147,11 +171,59 @@ collision_mask = 2
 [node name="trap5" parent="TRAPS" unique_id=1719815801 instance=ExtResource("4_ucj4c")]
 modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
 position = Vector2(996, 523)
-rotation = -6.2831855
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+
+[node name="trap6" parent="TRAPS" unique_id=363400712 instance=ExtResource("4_ucj4c")]
+modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
+position = Vector2(946.99994, 523)
 scale = Vector2(0.13, 0.13)
 collision_layer = 4
 collision_mask = 2
 
+[node name="saw" parent="TRAPS" unique_id=390407809 instance=ExtResource("6_78s5j")]
+modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
+position = Vector2(445.99997, 134)
+scale = Vector2(5, 5)
+collision_layer = 4
+collision_mask = 2
+
+[node name="saw2" parent="TRAPS" unique_id=606169077 instance=ExtResource("6_78s5j")]
+modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
+position = Vector2(446, -32.99997)
+scale = Vector2(4, 4)
+collision_layer = 4
+collision_mask = 2
+
 [node name="TRIGGERS" type="Node" parent="." unique_id=1161644116]
+
+[node name="saw trig" type="Area2D" parent="TRIGGERS" unique_id=1843684071]
+position = Vector2(335, 125)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/saw trig" unique_id=809558994]
+position = Vector2(5, -57)
+shape = SubResource("RectangleShape2D_iiuq5")
+
+[node name="saw 2 trig" type="Area2D" parent="TRIGGERS" unique_id=608458753]
+position = Vector2(433, 62)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TRIGGERS/saw 2 trig" unique_id=1724210889]
+position = Vector2(13, 18)
+shape = SubResource("RectangleShape2D_hjc3f")
+
+[node name="Area2D3" type="Area2D" parent="TRIGGERS" unique_id=1204969285]
+collision_layer = 8
+collision_mask = 2
+
+[node name="MARKERS" type="Node" parent="." unique_id=435757814]
+
+[node name="saw SP" type="Marker2D" parent="MARKERS" unique_id=690939533]
+position = Vector2(446, 134)
 
 [editable path="CanvasLayer"]
