@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b54i66lruxuv6"]
+
+[node name="levil_23" type="Node2D" unique_id=1537357889]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1078172946]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.30847317, 0.49211055, 0.914182, 1)

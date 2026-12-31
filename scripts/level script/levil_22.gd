@@ -1,8 +1,6 @@
 extends Node2D
 
-"303fb5"
 @onready var traps: Node2D = $"PHASE 1/TRAPS"
-
 
 func _ready() -> void:
 	$"PHASE 1/ANIMATED FLOOR/anime 1 cover".hide()
@@ -171,6 +169,7 @@ func _on_anime_3_trig_body_entered(body: Node2D) -> void:
 	disable_collision($"PHASE 1/TRIGGERS/anime 3 trig/CollisionShape2D")
 	$"PHASE 1/TRIGGERS/anime 4 trig/CollisionShape2D".set_deferred("disabled", false)
 	
+	$"anime play".play()
 	var tween = tween_bodies_x(
 		$"PHASE 1/ANIMATED FLOOR/anime 3",
 		$"PHASE 1/MARKERS/anime 3", 7.5
@@ -188,6 +187,7 @@ func _on_anime_4_trig_body_entered(body: Node2D) -> void:
 	disable_collision($"PHASE 1/TRIGGERS/anime 4 trig/CollisionShape2D")
 	disable_collision($"PHASE 1/TRIGGERS/anime 5 trig/CollisionShape2D", false)
 	
+	$"anime play".play()
 	tween_bodies_y(
 		$"PHASE 1/ANIMATED FLOOR/anime 4",
 		$"PHASE 1/MARKERS/anime 4", 4.5
@@ -203,6 +203,7 @@ func _on_anime_5_trig_body_entered(body: Node2D) -> void:
 	$"PHASE 1/TRIGGERS/anime 6 trig/CollisionShape2D".set_deferred("disabled", false)
 	$"PHASE 1/ANIMATED FLOOR/anime 5 cover".show()
 	
+	$"anime play".play()
 	tween_bodies_x(
 		$"PHASE 1/ANIMATED FLOOR/anime 5",
 		$"PHASE 1/MARKERS/anime 5", 7.5
@@ -218,6 +219,7 @@ func _on_anime_6_trig_body_entered(body: Node2D) -> void:
 	disable_collision($"PHASE 1/TRIGGERS/anime 6 trig/CollisionShape2D")
 	disable_collision($"PHASE 1/TRIGGERS/anime 7 trig/CollisionShape2D", false)
 	
+	$"anime play".play()
 	tween_bodies_y(
 		$"PHASE 1/ANIMATED FLOOR/anime 6",
 		$"PHASE 1/MARKERS/anime 6", 5.5
@@ -230,6 +232,7 @@ func _on_anime_7_trig_body_entered(body: Node2D) -> void:
 	
 	disable_collision($"PHASE 1/TRIGGERS/anime 7 trig/CollisionShape2D")
 	
+	$"anime play".play()
 	tween_bodies_y(
 		$"PHASE 1/ANIMATED FLOOR/anime 7",
 		$"PHASE 1/MARKERS/anime 7", 7.5
@@ -254,6 +257,7 @@ func _on_anime_8_trig_body_entered(body: Node2D) -> void:
 	disable_collision($"PHASE 1/TRIGGERS/anime 8 trig/CollisionShape2D")
 	disable_collision($"PHASE 1/FLOOR/floor 2/CollisionShape2D2")
 	
+	$"anime play".play()
 	var tween_1 = tween_bodies_x(
 		$"PHASE 1/ANIMATED FLOOR/anime 8",
 		$"PHASE 1/MARKERS/anime 8 first", 7.5
@@ -261,13 +265,15 @@ func _on_anime_8_trig_body_entered(body: Node2D) -> void:
 	
 	await tween_1.finished
 	
+	$"anime play".play()
 	var tween_2 = tween_bodies_y(
 		$"PHASE 1/ANIMATED FLOOR/anime 8",
-		$"PHASE 1/MARKERS/anime 8 second", 5.5
+		$"PHASE 1/MARKERS/anime 8 second", 2.5
 	)
 
 	await tween_2.finished
 	
+	$"anime play".play()
 	tween_bodies_x(
 		$"PHASE 1/ANIMATED FLOOR/anime 8",
 		$"PHASE 1/MARKERS/anime 8 third", 9.0
@@ -279,27 +285,72 @@ func _on_show_traps_body_entered(body: Node2D) -> void:
 	
 	disable_collision($"PHASE 1/TRIGGERS/show traps/CollisionShape2D")
 	$door.hide()
-	$"PHASE 1/TRAPS/trap17".show()
-	$"PHASE 1/TRAPS/trap18".show()
-	
+	traps.show()
+	var all_traps = traps.get_children()
+	var off_traps = all_traps.slice(0,16)
+	var dangerous = all_traps.slice(16, 18)
+	for i in off_traps:
+		i.hide()
+		
+	dangerous[0].show()
+	dangerous[0].set_deferred("monitoring", true)
+	dangerous[1].show()
+	dangerous[1].set_deferred("monitoring", true)
+
+var anime_9_move = null
 func _on_anime_9_1_body_entered(body: Node2D) -> void:
 	if not (body.name == "player" or body.is_in_group("player")):
 		return
 	
 	disable_collision($"PHASE 1/TRIGGERS/anime 9 1/CollisionShape2D")
 	disable_collision($"PHASE 1/TRIGGERS/remove spike/CollisionShape2D", false)
+	$"PHASE 1/ANIMATED FLOOR/anime 5 cover".hide()
 	
-	await get_tree().create_timer(2.0)
+	await get_tree().create_timer(0.5, false).timeout
 	
-	tween_bodies_x(
+	$"anime play".play()
+	anime_9_move = tween_bodies_x(
 		$"PHASE 1/ANIMATED FLOOR/anime 9",
 		$"PHASE 1/MARKERS/anime 9", 1.5
 	)
-
+	
+	await anime_9_move.finished
+	
 func _on_remove_spike_body_entered(body: Node2D) -> void:
 	if not (body.name == "player" or body.is_in_group("player")):
 		return
 	
 	disable_collision($"PHASE 1/TRIGGERS/remove spike/CollisionShape2D")
+	disable_collision($"PHASE 1/TRIGGERS/anime 9 2/CollisionShape2D", false)
+	disable_collision($"PHASE 1/TRIGGERS/show traps/CollisionShape2D")
 	
+	$door.show()
+	$door.set_deferred("monitoring", true)
+	traps.hide()
+	var all_traps = traps.get_children()
+	var off_traps = all_traps.slice(0,16)
+	var dangerous = all_traps.slice(16, 18)
+	for i in off_traps:
+		i.hide()
+		
+	dangerous[0].hide()
+	dangerous[0].set_deferred("monitoring", false)
+	dangerous[1].hide()
+	dangerous[1].set_deferred("monitoring", false)
 	
+	$door.set_deferred("monitoring", true)
+	$"PHASE 1/TRAPS/trap17".hide()
+	$"PHASE 1/TRAPS/trap18".hide()
+	
+
+func _on_anime_9_2_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+		
+	disable_collision($"PHASE 1/TRIGGERS/anime 9 2/CollisionShape2D")
+	
+	$"anime play".play()
+	tween_bodies_y(
+		$"PHASE 1/ANIMATED FLOOR/anime 9",
+		$"PHASE 1/MARKERS/anime 9 second", 7.5
+	)
