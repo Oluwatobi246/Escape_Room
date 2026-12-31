@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://lm416vwudepn" path="res://scene/trap.tscn" id="4_w1wwf"]
 [ext_resource type="AudioStream" uid="uid://cnts6w6bcvpuu" path="res://Audio/shoot out 2.wav" id="5_qe0si"]
 [ext_resource type="AudioStream" uid="uid://cmhovcxlk84ya" path="res://Audio/shoot out.wav" id="6_vl1pk"]
+[ext_resource type="PackedScene" uid="uid://d23ux3gt3doyu" path="res://scene/door.tscn" id="7_vl1pk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_153h7"]
 size = Vector2(75, 455)
@@ -54,6 +55,15 @@ size = Vector2(20, 94)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hthss"]
 size = Vector2(140, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wkd1"]
+size = Vector2(107, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cg0tb"]
+size = Vector2(7, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fb1to"]
+size = Vector2(73, 12)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmsc"]
 size = Vector2(70, 648)
 
@@ -84,8 +94,14 @@ offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.30847317, 0.49211055, 0.914182, 1)
 
+[node name="door" parent="." unique_id=1223076365 instance=ExtResource("7_vl1pk")]
+position = Vector2(1060.0001, 176.00002)
+scale = Vector2(0.8, 0.8)
+collision_layer = 4
+collision_mask = 13
+
 [node name="player" parent="." unique_id=1144730333 instance=ExtResource("2_4ho5r")]
-position = Vector2(870.00006, 170)
+position = Vector2(846, 159.00006)
 scale = Vector2(0.7, 0.7)
 collision_layer = 2
 collision_mask = 13
@@ -328,6 +344,18 @@ color = Color(0.1882353, 0.24705882, 0.70980394, 1)
 position = Vector2(64, 20)
 shape = SubResource("RectangleShape2D_iiuq5")
 
+[node name="anime 9" type="AnimatableBody2D" parent="PHASE 1/ANIMATED FLOOR" unique_id=889651996]
+position = Vector2(1007, 486)
+
+[node name="ColorRect" type="ColorRect" parent="PHASE 1/ANIMATED FLOOR/anime 9" unique_id=656339664]
+offset_right = 128.0
+offset_bottom = 40.0
+color = Color(0.1882353, 0.24705882, 0.70980394, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/ANIMATED FLOOR/anime 9" unique_id=1754421957]
+position = Vector2(64, 20)
+shape = SubResource("RectangleShape2D_iiuq5")
+
 [node name="TRIGGERS" type="Node" parent="PHASE 1" unique_id=1022912846]
 
 [node name="anime 1 trig" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=76665257]
@@ -409,6 +437,42 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/anime 8 trig" unique_id=1171701649]
 position = Vector2(52, -72)
 shape = SubResource("RectangleShape2D_hthss")
+
+[node name="remove spike" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=144864171]
+position = Vector2(910, 342)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/remove spike" unique_id=169903770]
+position = Vector2(43.5, -1.5)
+shape = SubResource("RectangleShape2D_3wkd1")
+
+[node name="anime 9 2" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=1722822526]
+position = Vector2(910, 487)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/anime 9 2" unique_id=350671107]
+position = Vector2(43.5, -1.5)
+shape = SubResource("RectangleShape2D_3wkd1")
+
+[node name="anime 9 1" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=328752984]
+position = Vector2(1056, 121)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/anime 9 1" unique_id=1842261865]
+position = Vector2(2.5, -3)
+shape = SubResource("RectangleShape2D_cg0tb")
+
+[node name="show traps" type="Area2D" parent="PHASE 1/TRIGGERS" unique_id=1857567020]
+position = Vector2(1018, 150)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PHASE 1/TRIGGERS/show traps" unique_id=14435936]
+position = Vector2(26.5, 4)
+shape = SubResource("RectangleShape2D_fb1to")
 
 [node name="TRAPS" type="Node2D" parent="PHASE 1" unique_id=1485509127]
 
@@ -526,6 +590,20 @@ collision_layer = 4
 collision_mask = 2
 monitoring = false
 
+[node name="trap17" parent="PHASE 1/TRAPS" unique_id=437784620 instance=ExtResource("4_w1wwf")]
+modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
+position = Vector2(1027, 189.99998)
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
+[node name="trap18" parent="PHASE 1/TRAPS" unique_id=116013391 instance=ExtResource("4_w1wwf")]
+modulate = Color(0.1882353, 0.24705882, 0.70980394, 1)
+position = Vector2(1064, 189.99998)
+scale = Vector2(0.13, 0.13)
+collision_layer = 4
+collision_mask = 2
+
 [node name="MARKERS" type="Node" parent="PHASE 1" unique_id=248576996]
 
 [node name="anime 1" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1358725956]
@@ -547,7 +625,22 @@ position = Vector2(-58, 364)
 position = Vector2(206, 25)
 
 [node name="anime 7" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1781847469]
-position = Vector2(448, 25)
+position = Vector2(448, -39)
+
+[node name="anime 8 first" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1369282314]
+position = Vector2(451, 364)
+
+[node name="anime 8 second" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1267685785]
+position = Vector2(451, 129)
+
+[node name="anime 8 third" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=187474859]
+position = Vector2(1082, 129)
+
+[node name="anime 9" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=1697737622]
+position = Vector2(889, 486)
+
+[node name="anime 9 second" type="Marker2D" parent="PHASE 1/MARKERS" unique_id=924105351]
+position = Vector2(889, 193)
 
 [node name="left wall" type="StaticBody2D" parent="." unique_id=1349180225]
 
@@ -619,6 +712,11 @@ pitch_scale = 5.0
 [connection signal="body_entered" from="PHASE 1/TRIGGERS/anime 4 trig" to="." method="_on_anime_4_trig_body_entered"]
 [connection signal="body_entered" from="PHASE 1/TRIGGERS/anime 5 trig" to="." method="_on_anime_5_trig_body_entered"]
 [connection signal="body_entered" from="PHASE 1/TRIGGERS/anime 6 trig" to="." method="_on_anime_6_trig_body_entered"]
+[connection signal="body_entered" from="PHASE 1/TRIGGERS/anime 7 trig" to="." method="_on_anime_7_trig_body_entered"]
+[connection signal="body_entered" from="PHASE 1/TRIGGERS/anime 8 trig" to="." method="_on_anime_8_trig_body_entered"]
+[connection signal="body_entered" from="PHASE 1/TRIGGERS/remove spike" to="." method="_on_remove_spike_body_entered"]
+[connection signal="body_entered" from="PHASE 1/TRIGGERS/anime 9 1" to="." method="_on_anime_9_1_body_entered"]
+[connection signal="body_entered" from="PHASE 1/TRIGGERS/show traps" to="." method="_on_show_traps_body_entered"]
 [connection signal="body_entered" from="death" to="." method="_on_death_body_entered"]
 [connection signal="body_entered" from="death2" to="." method="_on_death_body_entered"]
 
