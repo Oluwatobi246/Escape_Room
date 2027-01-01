@@ -11,7 +11,15 @@ func _ready() -> void:
 	$TRAPS/trap7.hide()
 	$TRAPS/trap8.hide()
 	$TRAPS/trap9.hide()
-
+	$TRAPS/trap10.hide()
+	$TRAPS/trap11.hide()
+	
+	$FLOOR/blockage.hide()
+	
+	for trap in $"TRAPS/traps loop".get_children():
+		trap.hide()
+		trap.set_deferred("monitoring", false)
+	
 func disable_collision(colliision: CollisionShape2D, choice: bool = true) -> void:
 	if choice == true:
 		colliision.set_deferred("disabled", true)
@@ -67,6 +75,7 @@ func _on_jump_trig_body_entered(body: Node2D) -> void:
 	
 	player.velocity.y = -500
 	
+	$"spike sound".play()
 	var tween_start = tween_bodies_y(
 		$FLOOR/jumper, $"MARKERS/jump SP", 0.08
 	)
@@ -85,6 +94,7 @@ func _on_trap_9_trig_body_entered(body: Node2D) -> void:
 	
 	disable_collision($"TRIGGERS/trap 9 trig/CollisionShape2D")
 	
+	$"spike sound".play()
 	$TRAPS/trap9.show()
 
 
@@ -93,6 +103,7 @@ func _on_trap_6_trig_body_entered(body: Node2D) -> void:
 		return
 	
 	disable_collision($"TRIGGERS/trap 6 trig/CollisionShape2D")
+	$"spike sound".play()
 	$TRAPS/trap6.show()
 
 
@@ -101,7 +112,70 @@ func _on_trap_6_off_body_entered(body: Node2D) -> void:
 		return
 	
 	disable_collision($"TRIGGERS/trap 6 off/CollisionShape2D")
-	disable_collision($"TRIGGERS/trap 6 trig/CollisionShape2D", false)
+	disable_collision($"TRIGGERS/trap 6 trig/CollisionShape2D")
 	$TRAPS/trap6.hide()
 	$TRAPS/trap6.set_deferred("monitoring", false)
+	
+	
+func _on_trap_10_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/trap 10/CollisionShape2D")
+	$"spike sound".play()
+	$TRAPS/trap10.show()
+	
+	
+func _on_trap_11_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/trap 11 trig/CollisionShape2D")
+	$"spike sound".play()
+	$TRAPS/trap11.show()
+
+
+func _on_saw_3_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/saw 3 trig/CollisionShape2D")
+	
+	
+	tween_bodies_y(
+		$TRAPS/saw3, $"MARKERS/saw 3 SP", 0.5
+	)
+	
+	await get_tree().create_timer(1.0).timeout
+	$"TRAPS/saw 3 cover".hide()
+
+
+func _on_lift_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/lift trig/CollisionShape2D")
+	
+	tween_bodies_y(
+		$FLOOR/lift, $MARKERS/lift, 1.5
+	)
+
+
+func _on_lift_2_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/lift 2 trig/CollisionShape2D")
+	
+	tween_bodies_y(
+		$FLOOR/lift2, $"MARKERS/lift 2", 1.5
+	)
+
+
+func _on_blockage_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/blockage trig/CollisionShape2D")
+	$FLOOR/blockage.show()
 	
