@@ -1,7 +1,5 @@
 extends Node2D
 
-"303fb5"
-
 @onready var jumper: float = $FLOOR/jumper.global_position.y
 @onready var player: Player = $player
 
@@ -13,12 +11,16 @@ func _ready() -> void:
 	$TRAPS/trap9.hide()
 	$TRAPS/trap10.hide()
 	$TRAPS/trap11.hide()
+	$TRAPS/trap12.hide()
 	
 	$FLOOR/blockage.hide()
 	
-	for trap in $"TRAPS/traps loop".get_children():
-		trap.hide()
-		trap.set_deferred("monitoring", false)
+	for item in $TRAPS.get_node("traps loop").get_children():
+		item.hide()
+		if item is Area2D:
+			item.set_deferred("monitoring", false)
+		
+	$TRAPS/trap13.hide()
 	
 func disable_collision(colliision: CollisionShape2D, choice: bool = true) -> void:
 	if choice == true:
@@ -177,5 +179,50 @@ func _on_blockage_trig_body_entered(body: Node2D) -> void:
 		return
 	
 	disable_collision($"TRIGGERS/blockage trig/CollisionShape2D")
+	$"spike sound".play()
 	$FLOOR/blockage.show()
 	
+func _on_trap_loop_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/trap loop trig/CollisionShape2D")
+	$TRAPS/trap12.show()
+	
+	await get_tree().create_timer(1.5).timeout
+	$"spike sound repeat".play()
+	for item in $TRAPS.get_node("traps loop").get_children():
+		item.show()
+		if item is Area2D:
+			item.set_deferred("monitoring", true)
+			await get_tree().create_timer(0.05, false).timeout
+	$"spike sound repeat".stop()
+
+
+func _on_trap_13_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/trap 13 trig/CollisionShape2D")
+	
+	$TRAPS/trap13.show()
+
+
+func _on_fast_run_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/fast run/CollisionShape2D")
+	
+	player.SPEED = 400
+
+
+func _on_saw_4_trig_body_entered(body: Node2D) -> void:
+	if not (body.name == "player" or body.is_in_group("player")):
+		return
+	
+	disable_collision($"TRIGGERS/saw 4 trig/CollisionShape2D")
+	
+	tween_bodies_x(
+		$TRAPS/saw4, $"MARKERS/saw 4 SP", 0.4
+	)
